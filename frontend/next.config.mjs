@@ -1,4 +1,5 @@
-const backend = process.env.BACKEND_URL || "http://localhost:8000";
+let backend = process.env.BACKEND_URL || "http://localhost:8000";
+if (!/^https?:\/\//.test(backend)) backend = `http://${backend}`; // Render passes host:port without a scheme
 export default {
   output: "standalone",
   async rewrites() { return [{ source: "/api/v1/:path*", destination: `${backend}/api/v1/:path*` }]; },

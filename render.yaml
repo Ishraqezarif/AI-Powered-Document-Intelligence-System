@@ -1,0 +1,48 @@
+# Render Blueprint: private API+worker service with a disk, Postgres (pgvector), Key Value (Redis) and the web frontend.
+# Create with: Render dashboard > New > Blueprint > pick this repo. Values marked sync:false are asked for in the dashboard.
+services:
+  - type: pserv                      # private: reachable only from the frontend, not from the internet
+    name: docintel-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile.render
+    dockerContext: ./backend
+    plan: standard                   # 2 GB RAM: OCR + embedding model need it
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - {key: PORT, value: "8000"}
+      - {key: DJANGO_DEBUG, value: "0"}
+      - {key: DJANGO_SECRET_KEY, generateValue: true}
+      - {key: DJANGO_ALLOWED_HOSTS, value: "docintel-api,localhost"}
+      - {key: CSRF_TRUSTED_ORIGINS, sync: false}      # https://<your frontend>.onrender.com
+      - {key: COOKIE_SECURE, value: "1"}
+      - {key: DATABASE_URL, fromDatabase: {name: docintel-db, property: connectionString}}
+      - {key: REDIS_URL, fromService: {type: keyvalue, name: docintel-redis, property: connectionString}}
+      - {key: STORAGE_ROOT, value: /data/storage}
+      - {key: LLM_BASE_URL, value: "https://generativelanguage.googleapis.com/v1beta/openai/"}
+      - {key: LLM_MODEL, value: gemini-3.1-flash-lite}
+      - {key: LLM_API_KEY, sync: false}               # paste in the dashboard, never in git
+      - {key: LLM_MAX_RPM, value: "10"}
+      - {key: WORKER_CONCURRENCY, value: "2"}
+      - {key: SEED_DEMO, value: "0"}
+      - {key: NUM_PROXIES, value: "1"}
+  - type: web
+    name: docintel-web
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: starter
+    envVars:
+      - key: BACKEND_URL
+        fromService: {type: pserv, name: docintel-api, property: hostport}
+keyValue:
+  - name: docintel-redis
+    plan: free
+    maxmemoryPolicy: noeviction
+    ipAllowList: []                  # internal access only
+databases:
+  - name: docintel-db
+    plan: basic-256mb
+    postgresMajorVersion: "16"
