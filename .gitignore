@@ -1,0 +1,16 @@
+.env
+*.pyc
+__pycache__/
+.venv/
+node_modules/
+.next/
+storage/
+*.log
+test-results/
+playwright-report/
+.DS_Store
+/*-Today.md
+/Ai Engineer Task*.pdf
+.vscode/
+*.tsbuildinfo
+scripts/.last_batch

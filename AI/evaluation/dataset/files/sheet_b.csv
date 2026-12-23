@@ -1,0 +1,7 @@
+Invoice No,Date,Vendor,Client,Item,Qty,Price,Amount,Subtotal,Tax,Total,Currency
+CS-871138,2026-01-09,Quartz Analytics GmbH,Copperline Studios,Freight charge #48,8,8.14,65.12,506.30,50.63,556.93,USD
+CS-871138,2026-01-09,Quartz Analytics GmbH,Copperline Studios,Consulting hour #27,2,220.59,441.18,506.30,50.63,556.93,USD
+CS-510039,2026-01-08,Summit Safety Supplies,Bluebird Clinics,LED panel #21,6,172.36,1034.16,2401.44,240.14,2641.58,USD
+CS-510039,2026-01-08,Summit Safety Supplies,Bluebird Clinics,Consulting hour #28,8,32.02,256.16,2401.44,240.14,2641.58,USD
+CS-510039,2026-01-08,Summit Safety Supplies,Bluebird Clinics,Freight charge #44,2,50.56,101.12,2401.44,240.14,2641.58,USD
+CS-510039,2026-01-08,Summit Safety Supplies,Bluebird Clinics,Steel bracket #37,5,202.00,1010.00,2401.44,240.14,2641.58,USD

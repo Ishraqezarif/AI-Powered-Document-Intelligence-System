@@ -1,0 +1,1353 @@
+{
+ "dataset_id": "eval-v1",
+ "seed": 101,
+ "labels": {
+  "digital_01.pdf": [
+   {
+    "invoice_number": "EV-41901",
+    "invoice_date": "2026-04-16",
+    "supplier_name": "Uplift Staffing Co",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "2372.90",
+    "tax": "237.29",
+    "total": "2610.19",
+    "currency": "GBP",
+    "line_items": [
+     {
+      "description": "Maintenance visit #37",
+      "quantity": "1",
+      "unit_price": "222.40",
+      "amount": "222.40"
+     },
+     {
+      "description": "Consulting hour #72",
+      "quantity": "10",
+      "unit_price": "77.64",
+      "amount": "776.40"
+     },
+     {
+      "description": "Freight charge #66",
+      "quantity": "12",
+      "unit_price": "74.59",
+      "amount": "895.08"
+     },
+     {
+      "description": "Printer toner #30",
+      "quantity": "2",
+      "unit_price": "88.63",
+      "amount": "177.26"
+     },
+     {
+      "description": "Maintenance visit #56",
+      "quantity": "2",
+      "unit_price": "150.88",
+      "amount": "301.76"
+     }
+    ]
+   }
+  ],
+  "digital_02.pdf": [
+   {
+    "invoice_number": "EV-76172",
+    "invoice_date": "2026-07-08",
+    "supplier_name": "Violet Hill Stationers",
+    "customer_name": "Aster Holdings",
+    "subtotal": "1794.08",
+    "tax": "179.41",
+    "total": "1973.49",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Packing crate #48",
+      "quantity": "2",
+      "unit_price": "145.95",
+      "amount": "291.90"
+     },
+     {
+      "description": "Safety gloves #97",
+      "quantity": "4",
+      "unit_price": "41.30",
+      "amount": "165.20"
+     },
+     {
+      "description": "Consulting hour #60",
+      "quantity": "6",
+      "unit_price": "222.83",
+      "amount": "1336.98"
+     }
+    ]
+   }
+  ],
+  "digital_03.pdf": [
+   {
+    "invoice_number": "EV-76283",
+    "invoice_date": "2026-01-09",
+    "supplier_name": "Riverbend Catering",
+    "customer_name": "Aster Holdings",
+    "subtotal": "680.96",
+    "tax": "68.10",
+    "total": "749.06",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Maintenance visit #22",
+      "quantity": "8",
+      "unit_price": "76.00",
+      "amount": "608.00"
+     },
+     {
+      "description": "Freight charge #56",
+      "quantity": "6",
+      "unit_price": "12.16",
+      "amount": "72.96"
+     }
+    ]
+   }
+  ],
+  "digital_04.pdf": [
+   {
+    "invoice_number": "EV-80744",
+    "invoice_date": "2026-01-03",
+    "supplier_name": "Quartz Analytics GmbH",
+    "customer_name": "Aster Holdings",
+    "subtotal": "2794.58",
+    "tax": "279.46",
+    "total": "3074.04",
+    "currency": "EUR",
+    "line_items": [
+     {
+      "description": "LED panel #97",
+      "quantity": "2",
+      "unit_price": "54.40",
+      "amount": "108.80"
+     },
+     {
+      "description": "Safety gloves #70",
+      "quantity": "12",
+      "unit_price": "123.87",
+      "amount": "1486.44"
+     },
+     {
+      "description": "Maintenance visit #49",
+      "quantity": "3",
+      "unit_price": "168.33",
+      "amount": "504.99"
+     },
+     {
+      "description": "Maintenance visit #97",
+      "quantity": "3",
+      "unit_price": "231.45",
+      "amount": "694.35"
+     }
+    ]
+   }
+  ],
+  "digital_05.pdf": [
+   {
+    "invoice_number": "EV-66655",
+    "invoice_date": "2026-03-26",
+    "supplier_name": "Summit Safety Supplies",
+    "customer_name": "Dunmore Estates",
+    "subtotal": "4310.11",
+    "tax": "431.01",
+    "total": "4741.12",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Safety gloves #87",
+      "quantity": "11",
+      "unit_price": "236.25",
+      "amount": "2598.75"
+     },
+     {
+      "description": "Office chair #97",
+      "quantity": "8",
+      "unit_price": "213.92",
+      "amount": "1711.36"
+     }
+    ]
+   }
+  ],
+  "digital_06.pdf": [
+   {
+    "invoice_number": "EV-32846",
+    "invoice_date": "2026-05-22",
+    "supplier_name": "Uplift Staffing Co",
+    "customer_name": "Aster Holdings",
+    "subtotal": "1703.11",
+    "tax": "170.31",
+    "total": "1873.42",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "LED panel #18",
+      "quantity": "5",
+      "unit_price": "115.61",
+      "amount": "578.05"
+     },
+     {
+      "description": "Maintenance visit #98",
+      "quantity": "1",
+      "unit_price": "184.74",
+      "amount": "184.74"
+     },
+     {
+      "description": "Steel bracket #34",
+      "quantity": "6",
+      "unit_price": "156.72",
+      "amount": "940.32"
+     }
+    ]
+   }
+  ],
+  "digital_07.pdf": [
+   {
+    "invoice_number": "EV-55897",
+    "invoice_date": "2026-08-21",
+    "supplier_name": "Maple Ridge Hardware",
+    "customer_name": "Copperline Studios",
+    "subtotal": "2869.92",
+    "tax": "286.99",
+    "total": "3156.91",
+    "currency": "EUR",
+    "line_items": [
+     {
+      "description": "LED panel #24",
+      "quantity": "8",
+      "unit_price": "71.99",
+      "amount": "575.92"
+     },
+     {
+      "description": "Printer toner #22",
+      "quantity": "9",
+      "unit_price": "109.58",
+      "amount": "986.22"
+     },
+     {
+      "description": "Office chair #11",
+      "quantity": "5",
+      "unit_price": "219.07",
+      "amount": "1095.35"
+     },
+     {
+      "description": "LED panel #88",
+      "quantity": "1",
+      "unit_price": "212.43",
+      "amount": "212.43"
+     }
+    ]
+   }
+  ],
+  "digital_08.pdf": [
+   {
+    "invoice_number": "EV-49078",
+    "invoice_date": "2026-02-07",
+    "supplier_name": "Riverbend Catering",
+    "customer_name": "Aster Holdings",
+    "subtotal": "3105.79",
+    "tax": "310.58",
+    "total": "3416.37",
+    "currency": "GBP",
+    "line_items": [
+     {
+      "description": "Maintenance visit #85",
+      "quantity": "11",
+      "unit_price": "69.15",
+      "amount": "760.65"
+     },
+     {
+      "description": "Freight charge #12",
+      "quantity": "9",
+      "unit_price": "108.33",
+      "amount": "974.97"
+     },
+     {
+      "description": "Freight charge #96",
+      "quantity": "3",
+      "unit_price": "99.42",
+      "amount": "298.26"
+     },
+     {
+      "description": "LED panel #91",
+      "quantity": "6",
+      "unit_price": "137.13",
+      "amount": "822.78"
+     },
+     {
+      "description": "Printer toner #76",
+      "quantity": "1",
+      "unit_price": "249.13",
+      "amount": "249.13"
+     }
+    ]
+   }
+  ],
+  "digital_09.pdf": [
+   {
+    "invoice_number": "EV-33899",
+    "invoice_date": "2026-11-21",
+    "supplier_name": "Summit Safety Supplies",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "983.70",
+    "tax": "98.37",
+    "total": "1082.07",
+    "currency": "GBP",
+    "line_items": [
+     {
+      "description": "Packing crate #95",
+      "quantity": "6",
+      "unit_price": "12.79",
+      "amount": "76.74"
+     },
+     {
+      "description": "Freight charge #75",
+      "quantity": "4",
+      "unit_price": "226.74",
+      "amount": "906.96"
+     }
+    ]
+   }
+  ],
+  "digital_10.pdf": [
+   {
+    "invoice_number": "EV-851010",
+    "invoice_date": "2026-11-02",
+    "supplier_name": "Tidewater Marine Parts",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "3212.66",
+    "tax": "321.27",
+    "total": "3533.93",
+    "currency": "GBP",
+    "line_items": [
+     {
+      "description": "Consulting hour #40",
+      "quantity": "11",
+      "unit_price": "103.67",
+      "amount": "1140.37"
+     },
+     {
+      "description": "Packing crate #48",
+      "quantity": "7",
+      "unit_price": "71.70",
+      "amount": "501.90"
+     },
+     {
+      "description": "Steel bracket #84",
+      "quantity": "1",
+      "unit_price": "85.63",
+      "amount": "85.63"
+     },
+     {
+      "description": "Packing crate #66",
+      "quantity": "6",
+      "unit_price": "247.46",
+      "amount": "1484.76"
+     }
+    ]
+   }
+  ],
+  "receipt_01.pdf": [
+   {
+    "invoice_number": "RC-155111",
+    "invoice_date": "2026-12-28",
+    "supplier_name": "Tidewater Marine Parts",
+    "customer_name": null,
+    "subtotal": "2524.10",
+    "tax": "252.41",
+    "total": "2776.51",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Steel bracket #62",
+      "quantity": "10",
+      "unit_price": "24.08",
+      "amount": "240.80"
+     },
+     {
+      "description": "Consulting hour #88",
+      "quantity": "8",
+      "unit_price": "223.65",
+      "amount": "1789.20"
+     },
+     {
+      "description": "Steel bracket #14",
+      "quantity": "3",
+      "unit_price": "164.70",
+      "amount": "494.10"
+     }
+    ]
+   }
+  ],
+  "receipt_02.pdf": [
+   {
+    "invoice_number": "RC-241012",
+    "invoice_date": "2026-04-24",
+    "supplier_name": "Summit Safety Supplies",
+    "customer_name": null,
+    "subtotal": "2304.99",
+    "tax": "230.50",
+    "total": "2535.49",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Maintenance visit #19",
+      "quantity": "8",
+      "unit_price": "116.07",
+      "amount": "928.56"
+     },
+     {
+      "description": "LED panel #23",
+      "quantity": "3",
+      "unit_price": "158.86",
+      "amount": "476.58"
+     },
+     {
+      "description": "Printer toner #55",
+      "quantity": "5",
+      "unit_price": "7.09",
+      "amount": "35.45"
+     },
+     {
+      "description": "Maintenance visit #22",
+      "quantity": "4",
+      "unit_price": "216.10",
+      "amount": "864.40"
+     }
+    ]
+   }
+  ],
+  "receipt_03.pdf": [
+   {
+    "invoice_number": "RC-381813",
+    "invoice_date": "2026-06-17",
+    "supplier_name": "Riverbend Catering",
+    "customer_name": null,
+    "subtotal": "5426.03",
+    "tax": "542.60",
+    "total": "5968.63",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Printer toner #67",
+      "quantity": "10",
+      "unit_price": "222.83",
+      "amount": "2228.30"
+     },
+     {
+      "description": "Printer toner #76",
+      "quantity": "3",
+      "unit_price": "17.39",
+      "amount": "52.17"
+     },
+     {
+      "description": "Maintenance visit #39",
+      "quantity": "12",
+      "unit_price": "228.93",
+      "amount": "2747.16"
+     },
+     {
+      "description": "Maintenance visit #11",
+      "quantity": "2",
+      "unit_price": "199.20",
+      "amount": "398.40"
+     }
+    ]
+   }
+  ],
+  "receipt_04.pdf": [
+   {
+    "invoice_number": "RC-311114",
+    "invoice_date": "2026-02-09",
+    "supplier_name": "Violet Hill Stationers",
+    "customer_name": null,
+    "subtotal": "2422.12",
+    "tax": "242.21",
+    "total": "2664.33",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Packing crate #88",
+      "quantity": "2",
+      "unit_price": "18.41",
+      "amount": "36.82"
+     },
+     {
+      "description": "Safety gloves #87",
+      "quantity": "10",
+      "unit_price": "238.53",
+      "amount": "2385.30"
+     }
+    ]
+   }
+  ],
+  "receipt_05.pdf": [
+   {
+    "invoice_number": "RC-197615",
+    "invoice_date": "2026-03-24",
+    "supplier_name": "Violet Hill Stationers",
+    "customer_name": null,
+    "subtotal": "1351.33",
+    "tax": "135.13",
+    "total": "1486.46",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Maintenance visit #17",
+      "quantity": "5",
+      "unit_price": "229.31",
+      "amount": "1146.55"
+     },
+     {
+      "description": "Consulting hour #40",
+      "quantity": "2",
+      "unit_price": "102.39",
+      "amount": "204.78"
+     }
+    ]
+   }
+  ],
+  "multi_01.pdf": [
+   {
+    "invoice_number": "MP-644816",
+    "invoice_date": "2026-03-20",
+    "supplier_name": "Riverbend Catering",
+    "customer_name": "Dunmore Estates",
+    "subtotal": "1097.16",
+    "tax": "109.72",
+    "total": "1206.88",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "LED panel #40",
+      "quantity": "4",
+      "unit_price": "104.91",
+      "amount": "419.64"
+     },
+     {
+      "description": "Printer toner #62",
+      "quantity": "8",
+      "unit_price": "84.69",
+      "amount": "677.52"
+     }
+    ]
+   },
+   {
+    "invoice_number": "MP-819317",
+    "invoice_date": "2026-08-20",
+    "supplier_name": "Tidewater Marine Parts",
+    "customer_name": "Aster Holdings",
+    "subtotal": "4165.22",
+    "tax": "416.52",
+    "total": "4581.74",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Steel bracket #34",
+      "quantity": "4",
+      "unit_price": "94.70",
+      "amount": "378.80"
+     },
+     {
+      "description": "Printer toner #49",
+      "quantity": "6",
+      "unit_price": "17.60",
+      "amount": "105.60"
+     },
+     {
+      "description": "Steel bracket #58",
+      "quantity": "9",
+      "unit_price": "91.51",
+      "amount": "823.59"
+     },
+     {
+      "description": "Safety gloves #94",
+      "quantity": "3",
+      "unit_price": "88.37",
+      "amount": "265.11"
+     },
+     {
+      "description": "Safety gloves #57",
+      "quantity": "12",
+      "unit_price": "216.01",
+      "amount": "2592.12"
+     }
+    ]
+   }
+  ],
+  "multi_02.pdf": [
+   {
+    "invoice_number": "MP-594518",
+    "invoice_date": "2026-06-02",
+    "supplier_name": "Summit Safety Supplies",
+    "customer_name": "Aster Holdings",
+    "subtotal": "822.16",
+    "tax": "82.22",
+    "total": "904.38",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Steel bracket #57",
+      "quantity": "3",
+      "unit_price": "221.68",
+      "amount": "665.04"
+     },
+     {
+      "description": "LED panel #15",
+      "quantity": "8",
+      "unit_price": "19.64",
+      "amount": "157.12"
+     }
+    ]
+   },
+   {
+    "invoice_number": "MP-722419",
+    "invoice_date": "2026-10-10",
+    "supplier_name": "Violet Hill Stationers",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "4140.37",
+    "tax": "414.04",
+    "total": "4554.41",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Cable tie pack #33",
+      "quantity": "8",
+      "unit_price": "133.27",
+      "amount": "1066.16"
+     },
+     {
+      "description": "Packing crate #44",
+      "quantity": "7",
+      "unit_price": "230.33",
+      "amount": "1612.31"
+     },
+     {
+      "description": "Printer toner #97",
+      "quantity": "6",
+      "unit_price": "243.65",
+      "amount": "1461.90"
+     }
+    ]
+   },
+   {
+    "invoice_number": "MP-369120",
+    "invoice_date": "2026-06-16",
+    "supplier_name": "Summit Safety Supplies",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "5315.41",
+    "tax": "531.54",
+    "total": "5846.95",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "LED panel #77",
+      "quantity": "5",
+      "unit_price": "80.75",
+      "amount": "403.75"
+     },
+     {
+      "description": "Maintenance visit #23",
+      "quantity": "1",
+      "unit_price": "22.64",
+      "amount": "22.64"
+     },
+     {
+      "description": "Steel bracket #99",
+      "quantity": "12",
+      "unit_price": "236.99",
+      "amount": "2843.88"
+     },
+     {
+      "description": "Packing crate #90",
+      "quantity": "8",
+      "unit_price": "98.72",
+      "amount": "789.76"
+     },
+     {
+      "description": "Consulting hour #27",
+      "quantity": "6",
+      "unit_price": "209.23",
+      "amount": "1255.38"
+     }
+    ]
+   }
+  ],
+  "multi_03.pdf": [
+   {
+    "invoice_number": "MP-204821",
+    "invoice_date": "2026-12-02",
+    "supplier_name": "Uplift Staffing Co",
+    "customer_name": "Aster Holdings",
+    "subtotal": "3890.41",
+    "tax": "389.04",
+    "total": "4279.45",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Packing crate #22",
+      "quantity": "2",
+      "unit_price": "208.61",
+      "amount": "417.22"
+     },
+     {
+      "description": "Packing crate #44",
+      "quantity": "9",
+      "unit_price": "25.06",
+      "amount": "225.54"
+     },
+     {
+      "description": "Office chair #19",
+      "quantity": "6",
+      "unit_price": "130.24",
+      "amount": "781.44"
+     },
+     {
+      "description": "Maintenance visit #75",
+      "quantity": "9",
+      "unit_price": "81.57",
+      "amount": "734.13"
+     },
+     {
+      "description": "LED panel #32",
+      "quantity": "7",
+      "unit_price": "247.44",
+      "amount": "1732.08"
+     }
+    ]
+   },
+   {
+    "invoice_number": "MP-120822",
+    "invoice_date": "2026-10-24",
+    "supplier_name": "Quartz Analytics GmbH",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "3722.64",
+    "tax": "372.26",
+    "total": "4094.90",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Office chair #77",
+      "quantity": "5",
+      "unit_price": "239.62",
+      "amount": "1198.10"
+     },
+     {
+      "description": "Consulting hour #77",
+      "quantity": "3",
+      "unit_price": "189.28",
+      "amount": "567.84"
+     },
+     {
+      "description": "Printer toner #80",
+      "quantity": "10",
+      "unit_price": "195.67",
+      "amount": "1956.70"
+     }
+    ]
+   },
+   {
+    "invoice_number": "MP-329923",
+    "invoice_date": "2026-05-06",
+    "supplier_name": "Riverbend Catering",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "1131.60",
+    "tax": "113.16",
+    "total": "1244.76",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Packing crate #25",
+      "quantity": "9",
+      "unit_price": "66.50",
+      "amount": "598.50"
+     },
+     {
+      "description": "Packing crate #73",
+      "quantity": "10",
+      "unit_price": "53.31",
+      "amount": "533.10"
+     }
+    ]
+   }
+  ],
+  "scan_01.png": [
+   {
+    "invoice_number": "SC-359724",
+    "invoice_date": "2026-04-21",
+    "supplier_name": "Summit Safety Supplies",
+    "customer_name": "Copperline Studios",
+    "subtotal": "2941.32",
+    "tax": "294.13",
+    "total": "3235.45",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Steel bracket #31",
+      "quantity": "7",
+      "unit_price": "162.60",
+      "amount": "1138.20"
+     },
+     {
+      "description": "Safety gloves #42",
+      "quantity": "6",
+      "unit_price": "29.46",
+      "amount": "176.76"
+     },
+     {
+      "description": "Steel bracket #10",
+      "quantity": "3",
+      "unit_price": "224.10",
+      "amount": "672.30"
+     },
+     {
+      "description": "Office chair #44",
+      "quantity": "6",
+      "unit_price": "17.27",
+      "amount": "103.62"
+     },
+     {
+      "description": "Office chair #62",
+      "quantity": "4",
+      "unit_price": "212.61",
+      "amount": "850.44"
+     }
+    ]
+   }
+  ],
+  "scan_02.png": [
+   {
+    "invoice_number": "SC-340525",
+    "invoice_date": "2026-02-17",
+    "supplier_name": "Violet Hill Stationers",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "3620.07",
+    "tax": "362.01",
+    "total": "3982.08",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "LED panel #50",
+      "quantity": "6",
+      "unit_price": "232.99",
+      "amount": "1397.94"
+     },
+     {
+      "description": "Consulting hour #47",
+      "quantity": "4",
+      "unit_price": "192.87",
+      "amount": "771.48"
+     },
+     {
+      "description": "LED panel #30",
+      "quantity": "5",
+      "unit_price": "174.19",
+      "amount": "870.95"
+     },
+     {
+      "description": "Steel bracket #58",
+      "quantity": "11",
+      "unit_price": "52.70",
+      "amount": "579.70"
+     }
+    ]
+   }
+  ],
+  "scan_03.jpg": [
+   {
+    "invoice_number": "SC-510926",
+    "invoice_date": "2026-03-20",
+    "supplier_name": "Riverbend Catering",
+    "customer_name": "Dunmore Estates",
+    "subtotal": "2935.04",
+    "tax": "293.50",
+    "total": "3228.54",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Safety gloves #36",
+      "quantity": "8",
+      "unit_price": "166.69",
+      "amount": "1333.52"
+     },
+     {
+      "description": "Cable tie pack #63",
+      "quantity": "3",
+      "unit_price": "39.28",
+      "amount": "117.84"
+     },
+     {
+      "description": "Steel bracket #48",
+      "quantity": "11",
+      "unit_price": "134.88",
+      "amount": "1483.68"
+     }
+    ]
+   }
+  ],
+  "scan_04.tiff": [
+   {
+    "invoice_number": "SC-881827",
+    "invoice_date": "2026-12-11",
+    "supplier_name": "Tidewater Marine Parts",
+    "customer_name": "Dunmore Estates",
+    "subtotal": "3297.38",
+    "tax": "329.74",
+    "total": "3627.12",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "LED panel #54",
+      "quantity": "10",
+      "unit_price": "110.28",
+      "amount": "1102.80"
+     },
+     {
+      "description": "Maintenance visit #47",
+      "quantity": "4",
+      "unit_price": "100.29",
+      "amount": "401.16"
+     },
+     {
+      "description": "LED panel #12",
+      "quantity": "8",
+      "unit_price": "154.06",
+      "amount": "1232.48"
+     },
+     {
+      "description": "Freight charge #82",
+      "quantity": "3",
+      "unit_price": "186.98",
+      "amount": "560.94"
+     }
+    ]
+   }
+  ],
+  "scan_05.jpg": [
+   {
+    "invoice_number": "SC-487528",
+    "invoice_date": "2026-03-16",
+    "supplier_name": "Violet Hill Stationers",
+    "customer_name": "Aster Holdings",
+    "subtotal": "1027.36",
+    "tax": "102.74",
+    "total": "1130.10",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Steel bracket #11",
+      "quantity": "9",
+      "unit_price": "73.59",
+      "amount": "662.31"
+     },
+     {
+      "description": "Consulting hour #59",
+      "quantity": "5",
+      "unit_price": "73.01",
+      "amount": "365.05"
+     }
+    ]
+   }
+  ],
+  "scan_06.png": [
+   {
+    "invoice_number": "SC-747429",
+    "invoice_date": "2026-11-08",
+    "supplier_name": "Riverbend Catering",
+    "customer_name": "Aster Holdings",
+    "subtotal": "1000.06",
+    "tax": "100.01",
+    "total": "1100.07",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Packing crate #63",
+      "quantity": "8",
+      "unit_price": "78.47",
+      "amount": "627.76"
+     },
+     {
+      "description": "Freight charge #98",
+      "quantity": "3",
+      "unit_price": "124.10",
+      "amount": "372.30"
+     }
+    ]
+   }
+  ],
+  "missing_1.pdf": [
+   {
+    "invoice_number": "MV-927630",
+    "invoice_date": "2026-07-18",
+    "supplier_name": "Violet Hill Stationers",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "1274.42",
+    "tax": null,
+    "total": "1401.86",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Freight charge #45",
+      "quantity": "8",
+      "unit_price": "27.11",
+      "amount": "216.88"
+     },
+     {
+      "description": "Cable tie pack #56",
+      "quantity": "4",
+      "unit_price": "183.51",
+      "amount": "734.04"
+     },
+     {
+      "description": "Steel bracket #28",
+      "quantity": "2",
+      "unit_price": "123.15",
+      "amount": "246.30"
+     },
+     {
+      "description": "Printer toner #76",
+      "quantity": "2",
+      "unit_price": "38.60",
+      "amount": "77.20"
+     }
+    ]
+   }
+  ],
+  "missing_2.pdf": [
+   {
+    "invoice_number": "MV-725431",
+    "invoice_date": "2026-01-16",
+    "supplier_name": "Quartz Analytics GmbH",
+    "customer_name": null,
+    "subtotal": "2760.13",
+    "tax": "276.01",
+    "total": "3036.14",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Maintenance visit #20",
+      "quantity": "12",
+      "unit_price": "29.54",
+      "amount": "354.48"
+     },
+     {
+      "description": "Office chair #43",
+      "quantity": "6",
+      "unit_price": "163.43",
+      "amount": "980.58"
+     },
+     {
+      "description": "Steel bracket #27",
+      "quantity": "1",
+      "unit_price": "227.17",
+      "amount": "227.17"
+     },
+     {
+      "description": "Office chair #92",
+      "quantity": "9",
+      "unit_price": "133.10",
+      "amount": "1197.90"
+     }
+    ]
+   }
+  ],
+  "missing_3.pdf": [
+   {
+    "invoice_number": "MV-691532",
+    "invoice_date": null,
+    "supplier_name": "Summit Safety Supplies",
+    "customer_name": "Copperline Studios",
+    "subtotal": "2446.44",
+    "tax": "244.64",
+    "total": "2691.08",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Safety gloves #84",
+      "quantity": "6",
+      "unit_price": "53.63",
+      "amount": "321.78"
+     },
+     {
+      "description": "Cable tie pack #36",
+      "quantity": "7",
+      "unit_price": "246.12",
+      "amount": "1722.84"
+     },
+     {
+      "description": "Packing crate #49",
+      "quantity": "6",
+      "unit_price": "66.97",
+      "amount": "401.82"
+     }
+    ]
+   }
+  ],
+  "bad_arith_1.pdf": [
+   {
+    "invoice_number": "AR-546733",
+    "invoice_date": "2026-05-03",
+    "supplier_name": "Quartz Analytics GmbH",
+    "customer_name": "Aster Holdings",
+    "subtotal": "4092.03",
+    "tax": "409.20",
+    "total": "4508.73",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Consulting hour #64",
+      "quantity": "9",
+      "unit_price": "107.95",
+      "amount": "971.55"
+     },
+     {
+      "description": "Printer toner #95",
+      "quantity": "10",
+      "unit_price": "37.51",
+      "amount": "375.10"
+     },
+     {
+      "description": "Safety gloves #23",
+      "quantity": "11",
+      "unit_price": "249.58",
+      "amount": "2745.38"
+     }
+    ]
+   }
+  ],
+  "bad_arith_2.pdf": [
+   {
+    "invoice_number": "AR-585134",
+    "invoice_date": "2026-01-09",
+    "supplier_name": "Maple Ridge Hardware",
+    "customer_name": "Copperline Studios",
+    "subtotal": "1447.82",
+    "tax": "144.78",
+    "total": "1600.10",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Packing crate #22",
+      "quantity": "2",
+      "unit_price": "218.09",
+      "amount": "436.18"
+     },
+     {
+      "description": "LED panel #47",
+      "quantity": "3",
+      "unit_price": "245.24",
+      "amount": "735.72"
+     },
+     {
+      "description": "Consulting hour #64",
+      "quantity": "2",
+      "unit_price": "137.96",
+      "amount": "275.92"
+     }
+    ]
+   }
+  ],
+  "sheet_a.xlsx": [
+   {
+    "invoice_number": "XL-545535",
+    "invoice_date": "2026-03-08",
+    "supplier_name": "Uplift Staffing Co",
+    "customer_name": "Aster Holdings",
+    "subtotal": "3486.48",
+    "tax": "348.65",
+    "total": "3835.13",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Office chair #39",
+      "quantity": "9",
+      "unit_price": "237.90",
+      "amount": "2141.10"
+     },
+     {
+      "description": "Steel bracket #60",
+      "quantity": "10",
+      "unit_price": "128.45",
+      "amount": "1284.50"
+     },
+     {
+      "description": "Office chair #55",
+      "quantity": "1",
+      "unit_price": "60.88",
+      "amount": "60.88"
+     }
+    ]
+   },
+   {
+    "invoice_number": "XL-199336",
+    "invoice_date": "2026-12-27",
+    "supplier_name": "Violet Hill Stationers",
+    "customer_name": "Aster Holdings",
+    "subtotal": "3453.28",
+    "tax": "345.33",
+    "total": "3798.61",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Cable tie pack #69",
+      "quantity": "3",
+      "unit_price": "107.46",
+      "amount": "322.38"
+     },
+     {
+      "description": "Maintenance visit #44",
+      "quantity": "5",
+      "unit_price": "243.46",
+      "amount": "1217.30"
+     },
+     {
+      "description": "Office chair #44",
+      "quantity": "8",
+      "unit_price": "97.90",
+      "amount": "783.20"
+     },
+     {
+      "description": "Steel bracket #76",
+      "quantity": "6",
+      "unit_price": "188.40",
+      "amount": "1130.40"
+     }
+    ]
+   },
+   {
+    "invoice_number": "XL-928937",
+    "invoice_date": "2026-11-17",
+    "supplier_name": "Maple Ridge Hardware",
+    "customer_name": "Copperline Studios",
+    "subtotal": "4303.57",
+    "tax": "430.36",
+    "total": "4733.93",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Consulting hour #46",
+      "quantity": "6",
+      "unit_price": "46.15",
+      "amount": "276.90"
+     },
+     {
+      "description": "Packing crate #56",
+      "quantity": "7",
+      "unit_price": "176.53",
+      "amount": "1235.71"
+     },
+     {
+      "description": "Consulting hour #77",
+      "quantity": "11",
+      "unit_price": "249.66",
+      "amount": "2746.26"
+     },
+     {
+      "description": "Maintenance visit #44",
+      "quantity": "6",
+      "unit_price": "7.45",
+      "amount": "44.70"
+     }
+    ]
+   }
+  ],
+  "sheet_b.csv": [
+   {
+    "invoice_number": "CS-871138",
+    "invoice_date": "2026-01-09",
+    "supplier_name": "Quartz Analytics GmbH",
+    "customer_name": "Copperline Studios",
+    "subtotal": "506.30",
+    "tax": "50.63",
+    "total": "556.93",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Freight charge #48",
+      "quantity": "8",
+      "unit_price": "8.14",
+      "amount": "65.12"
+     },
+     {
+      "description": "Consulting hour #27",
+      "quantity": "2",
+      "unit_price": "220.59",
+      "amount": "441.18"
+     }
+    ]
+   },
+   {
+    "invoice_number": "CS-510039",
+    "invoice_date": "2026-01-08",
+    "supplier_name": "Summit Safety Supplies",
+    "customer_name": "Bluebird Clinics",
+    "subtotal": "2401.44",
+    "tax": "240.14",
+    "total": "2641.58",
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "LED panel #21",
+      "quantity": "6",
+      "unit_price": "172.36",
+      "amount": "1034.16"
+     },
+     {
+      "description": "Consulting hour #28",
+      "quantity": "8",
+      "unit_price": "32.02",
+      "amount": "256.16"
+     },
+     {
+      "description": "Freight charge #44",
+      "quantity": "2",
+      "unit_price": "50.56",
+      "amount": "101.12"
+     },
+     {
+      "description": "Steel bracket #37",
+      "quantity": "5",
+      "unit_price": "202.00",
+      "amount": "1010.00"
+     }
+    ]
+   }
+  ]
+ },
+ "kind": {
+  "digital_01.pdf": "digital",
+  "digital_02.pdf": "digital",
+  "digital_03.pdf": "digital",
+  "digital_04.pdf": "digital",
+  "digital_05.pdf": "digital",
+  "digital_06.pdf": "digital",
+  "digital_07.pdf": "digital",
+  "digital_08.pdf": "digital",
+  "digital_09.pdf": "digital",
+  "digital_10.pdf": "digital",
+  "receipt_01.pdf": "receipt_layout",
+  "receipt_02.pdf": "receipt_layout",
+  "receipt_03.pdf": "receipt_layout",
+  "receipt_04.pdf": "receipt_layout",
+  "receipt_05.pdf": "receipt_layout",
+  "multi_01.pdf": "multi_invoice",
+  "multi_02.pdf": "multi_invoice",
+  "multi_03.pdf": "multi_invoice",
+  "scan_01.png": "scan_clean",
+  "scan_02.png": "scan_degraded",
+  "scan_03.jpg": "scan_degraded",
+  "scan_04.tiff": "scan_clean",
+  "scan_05.jpg": "scan_degraded",
+  "scan_06.png": "scan_degraded",
+  "missing_1.pdf": "missing_value",
+  "missing_2.pdf": "missing_value",
+  "missing_3.pdf": "missing_value",
+  "bad_arith_1.pdf": "bad_arithmetic",
+  "bad_arith_2.pdf": "bad_arithmetic",
+  "sheet_a.xlsx": "spreadsheet",
+  "sheet_b.csv": "spreadsheet",
+  "dup_of_digital_01.pdf": "exact_duplicate",
+  "invalid_corrupt.pdf": "invalid",
+  "invalid_fake.png": "invalid",
+  "invalid_ext.pdf": "invalid"
+ }
+}

@@ -1,0 +1,259 @@
+{
+ "pages_requested": 1000,
+ "image_pages": 40,
+ "pdf_bytes": 1632538,
+ "elapsed_s": 217.2,
+ "final": {
+  "status": "completed",
+  "stage": "done",
+  "total_units": 1000,
+  "completed_units": 1000,
+  "failed_units": 0,
+  "warnings": [
+   "extraction_skipped_by_configuration"
+  ],
+  "failure_reason": "",
+  "started_at": "2026-12-23T03:56:04.630838Z",
+  "finished_at": "2026-12-23T03:59:39.962711Z"
+ },
+ "timeline": [
+  {
+   "t": 0.1,
+   "status": "queued",
+   "stage": "queued",
+   "done": 0,
+   "total": 0
+  },
+  {
+   "t": 2.1,
+   "status": "processing",
+   "stage": "reading",
+   "done": 49,
+   "total": 1000
+  },
+  {
+   "t": 4.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 99,
+   "total": 1000
+  },
+  {
+   "t": 7.5,
+   "status": "processing",
+   "stage": "reading",
+   "done": 124,
+   "total": 1000
+  },
+  {
+   "t": 9.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 174,
+   "total": 1000
+  },
+  {
+   "t": 21.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 192,
+   "total": 1000
+  },
+  {
+   "t": 23.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 224,
+   "total": 1000
+  },
+  {
+   "t": 25.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 249,
+   "total": 1000
+  },
+  {
+   "t": 27.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 299,
+   "total": 1000
+  },
+  {
+   "t": 29.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 324,
+   "total": 1000
+  },
+  {
+   "t": 31.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 349,
+   "total": 1000
+  },
+  {
+   "t": 33.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 399,
+   "total": 1000
+  },
+  {
+   "t": 35.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 424,
+   "total": 1000
+  },
+  {
+   "t": 37.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 449,
+   "total": 1000
+  },
+  {
+   "t": 39.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 486,
+   "total": 1000
+  },
+  {
+   "t": 41.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 524,
+   "total": 1000
+  },
+  {
+   "t": 43.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 549,
+   "total": 1000
+  },
+  {
+   "t": 45.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 574,
+   "total": 1000
+  },
+  {
+   "t": 47.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 599,
+   "total": 1000
+  },
+  {
+   "t": 49.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 649,
+   "total": 1000
+  },
+  {
+   "t": 51.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 674,
+   "total": 1000
+  },
+  {
+   "t": 53.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 699,
+   "total": 1000
+  },
+  {
+   "t": 55.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 716,
+   "total": 1000
+  },
+  {
+   "t": 57.9,
+   "status": "processing",
+   "stage": "reading",
+   "done": 749,
+   "total": 1000
+  },
+  {
+   "t": 59.9,
+   "status": "processing",
+   "stage": "reading",
+   "done": 774,
+   "total": 1000
+  },
+  {
+   "t": 61.9,
+   "status": "processing",
+   "stage": "reading",
+   "done": 799,
+   "total": 1000
+  },
+  {
+   "t": 63.9,
+   "status": "processing",
+   "stage": "reading",
+   "done": 824,
+   "total": 1000
+  },
+  {
+   "t": 65.9,
+   "status": "processing",
+   "stage": "reading",
+   "done": 874,
+   "total": 1000
+  },
+  {
+   "t": 68.0,
+   "status": "processing",
+   "stage": "reading",
+   "done": 899,
+   "total": 1000
+  },
+  {
+   "t": 70.0,
+   "status": "processing",
+   "stage": "reading",
+   "done": 924,
+   "total": 1000
+  },
+  {
+   "t": 72.0,
+   "status": "processing",
+   "stage": "reading",
+   "done": 971,
+   "total": 1000
+  },
+  {
+   "t": 74.0,
+   "status": "processing",
+   "stage": "reading",
+   "done": 999,
+   "total": 1000
+  },
+  {
+   "t": 76.0,
+   "status": "processing",
+   "stage": "indexing",
+   "done": 1000,
+   "total": 1000
+  },
+  {
+   "t": 217.2,
+   "status": "completed",
+   "stage": "done",
+   "done": 1000,
+   "total": 1000
+  }
+ ]
+}

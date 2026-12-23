@@ -1,0 +1,39 @@
+:root { --bg:#f6f7f9; --card:#fff; --ink:#1b2430; --muted:#5b6675; --line:#dde2e8; --brand:#1f5fbf; --ok:#17803d; --warn:#9a6700; --err:#b42318; --info:#475467; }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+a { color:var(--brand); }
+header.nav { display:flex; gap:18px; align-items:center; padding:10px 20px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+header.nav a { text-decoration:none; font-weight:600; color:var(--ink); padding:4px 2px; border-bottom:2px solid transparent; }
+header.nav a[aria-current="page"] { border-color:var(--brand); color:var(--brand); }
+header.nav .sp { flex:1; }
+main { max-width:1280px; margin:0 auto; padding:20px; }
+h1 { font-size:22px; margin:0 0 14px; } h2 { font-size:16px; margin:0 0 10px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:16px; }
+.row { display:flex; gap:12px; flex-wrap:wrap; align-items:end; }
+label { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--muted); font-weight:600; }
+input,select,button,textarea { font:inherit; }
+input,select { padding:6px 8px; border:1px solid #c5ccd6; border-radius:6px; background:#fff; min-width:0; }
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible { outline:2px solid var(--brand); outline-offset:1px; }
+button { padding:7px 14px; border-radius:6px; border:1px solid var(--brand); background:var(--brand); color:#fff; cursor:pointer; font-weight:600; }
+button.secondary { background:#fff; color:var(--brand); }
+button.danger { background:#fff; color:var(--err); border-color:var(--err); }
+button:disabled { opacity:.5; cursor:not-allowed; }
+table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; } th { font-size:12px; color:var(--muted); }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; background:#eef1f5; color:var(--info); }
+.badge.completed,.badge.matched,.badge.resolved,.badge.ok { background:#dcfae6; color:var(--ok); }
+.badge.partial,.badge.pending,.badge.warning,.badge.stale,.badge.ambiguous,.badge.unverifiable { background:#fef0c7; color:var(--warn); }
+.badge.failed,.badge.rejected,.badge.error,.badge.mismatched,.badge.missing_left,.badge.missing_right { background:#fee4e2; color:var(--err); }
+.badge.processing,.badge.queued { background:#dbeafe; color:var(--brand); }
+.drop { border:2px dashed #9fb0c6; border-radius:10px; padding:28px; text-align:center; background:#fbfcfe; }
+.drop.over { background:#e8f0fd; border-color:var(--brand); }
+.bar { height:8px; background:#e5e9ef; border-radius:4px; overflow:hidden; min-width:120px; } .bar > i { display:block; height:100%; background:var(--brand); }
+.err { color:var(--err); font-size:12px; margin-top:2px; } .warnmsg { color:var(--warn); font-size:12px; margin-top:2px; } .muted { color:var(--muted); } .ok { color:var(--ok); }
+.alert { padding:10px 12px; border-radius:6px; margin-bottom:12px; border:1px solid; } .alert.err { background:#fef3f2; border-color:#fda29b; color:var(--err); font-size:14px; } .alert.ok { background:#ecfdf3; border-color:#a6f4c5; } .alert.warn { background:#fffaeb; border-color:#fedf89; color:var(--warn); }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; } @media (max-width:900px){ .split{ grid-template-columns:1fr; } }
+.preview img { max-width:100%; border:1px solid var(--line); } .preview { max-height:78vh; overflow:auto; }
+.fieldgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.issue { cursor:pointer; text-align:left; width:100%; background:#fff; color:inherit; border:1px solid var(--line); margin-bottom:6px; font-weight:400; }
+.issue:hover { background:#f2f6fc; }
+td.hl { background:#fff3bf; }
+.diff-mismatch { background:#fef3f2; } .diff-unverifiable { background:#fffaeb; }
+.sr { position:absolute; left:-9999px; }

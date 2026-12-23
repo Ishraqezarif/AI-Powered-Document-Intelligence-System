@@ -1,0 +1,168 @@
+{
+ "pages_requested": 1000,
+ "image_pages": 40,
+ "pdf_bytes": 1632538,
+ "elapsed_s": 151.5,
+ "final": {
+  "status": "completed",
+  "stage": "done",
+  "total_units": 1000,
+  "completed_units": 1000,
+  "failed_units": 0,
+  "warnings": [
+   "extraction_skipped_by_configuration"
+  ],
+  "failure_reason": "",
+  "started_at": "2026-12-23T03:42:14.778944Z",
+  "finished_at": "2026-12-23T03:44:45.285897Z"
+ },
+ "timeline": [
+  {
+   "t": 0.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 24,
+   "total": 1000
+  },
+  {
+   "t": 2.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 74,
+   "total": 1000
+  },
+  {
+   "t": 4.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 124,
+   "total": 1000
+  },
+  {
+   "t": 6.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 174,
+   "total": 1000
+  },
+  {
+   "t": 8.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 234,
+   "total": 1000
+  },
+  {
+   "t": 10.6,
+   "status": "processing",
+   "stage": "reading",
+   "done": 299,
+   "total": 1000
+  },
+  {
+   "t": 12.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 349,
+   "total": 1000
+  },
+  {
+   "t": 14.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 399,
+   "total": 1000
+  },
+  {
+   "t": 16.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 449,
+   "total": 1000
+  },
+  {
+   "t": 18.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 499,
+   "total": 1000
+  },
+  {
+   "t": 20.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 558,
+   "total": 1000
+  },
+  {
+   "t": 22.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 622,
+   "total": 1000
+  },
+  {
+   "t": 24.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 674,
+   "total": 1000
+  },
+  {
+   "t": 26.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 724,
+   "total": 1000
+  },
+  {
+   "t": 28.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 774,
+   "total": 1000
+  },
+  {
+   "t": 30.7,
+   "status": "processing",
+   "stage": "reading",
+   "done": 830,
+   "total": 1000
+  },
+  {
+   "t": 32.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 899,
+   "total": 1000
+  },
+  {
+   "t": 34.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 949,
+   "total": 1000
+  },
+  {
+   "t": 36.8,
+   "status": "processing",
+   "stage": "reading",
+   "done": 999,
+   "total": 1000
+  },
+  {
+   "t": 38.8,
+   "status": "processing",
+   "stage": "indexing",
+   "done": 1000,
+   "total": 1000
+  },
+  {
+   "t": 151.5,
+   "status": "completed",
+   "stage": "done",
+   "done": 1000,
+   "total": 1000
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# Benchmark-only override: extraction is skipped, so throughput/memory of the
+# read -> OCR -> segment -> index stages can be measured without LLM quota.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.bench.yml up -d worker
+services:
+  worker:
+    environment:
+      EXTRACTION_MODE: skip

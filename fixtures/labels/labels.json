@@ -1,0 +1,438 @@
+{
+  "acme_inv0042_a.pdf": [
+    {
+      "invoice_number": "INV-0042",
+      "invoice_date": "2026-03-15",
+      "supplier_name": "Acme Industrial Supply",
+      "customer_name": "Northwind Traders",
+      "subtotal": "100.00",
+      "tax": "10.00",
+      "total": "110.00",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Steel bracket #12",
+          "quantity": "4",
+          "unit_price": "15.00",
+          "amount": "60.00"
+        },
+        {
+          "description": "Cable tie pack #33",
+          "quantity": "8",
+          "unit_price": "5.00",
+          "amount": "40.00"
+        }
+      ]
+    }
+  ],
+  "acme_inv0042_b.pdf": [
+    {
+      "invoice_number": "INV-0042",
+      "invoice_date": "2026-03-15",
+      "supplier_name": "Acme Industrial Supply",
+      "customer_name": "Northwind Traders",
+      "subtotal": "100.00",
+      "tax": "10.00",
+      "total": "110.00",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Steel bracket #12",
+          "quantity": "4",
+          "unit_price": "15.00",
+          "amount": "60.00"
+        },
+        {
+          "description": "Cable tie pack #33",
+          "quantity": "8",
+          "unit_price": "5.00",
+          "amount": "40.00"
+        }
+      ]
+    }
+  ],
+  "acme_inv0042_excel_mismatch.xlsx": [
+    {
+      "invoice_number": "INV-0042",
+      "invoice_date": "2026-03-15",
+      "supplier_name": "Acme Industrial Supply",
+      "customer_name": "Northwind Traders",
+      "subtotal": "100.00",
+      "tax": "10.00",
+      "total": "115.00",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Steel bracket #12",
+          "quantity": "4",
+          "unit_price": "15.00",
+          "amount": "60.00"
+        },
+        {
+          "description": "Cable tie pack #33",
+          "quantity": "8",
+          "unit_price": "5.00",
+          "amount": "40.00"
+        }
+      ]
+    }
+  ],
+  "unrelated_inv0042.pdf": [
+    {
+      "invoice_number": "INV-0042",
+      "invoice_date": "2026-03-15",
+      "supplier_name": "Zenith Unrelated Corp",
+      "customer_name": "Contoso Retail",
+      "subtotal": "100.00",
+      "tax": "10.00",
+      "total": "110.00",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Steel bracket #12",
+          "quantity": "4",
+          "unit_price": "15.00",
+          "amount": "60.00"
+        },
+        {
+          "description": "Cable tie pack #33",
+          "quantity": "8",
+          "unit_price": "5.00",
+          "amount": "40.00"
+        }
+      ]
+    }
+  ],
+  "acme_inv0042_scan_clean.png": [
+    {
+      "invoice_number": "INV-0042",
+      "invoice_date": "2026-03-15",
+      "supplier_name": "Acme Industrial Supply",
+      "customer_name": "Northwind Traders",
+      "subtotal": "100.00",
+      "tax": "10.00",
+      "total": "110.00",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Steel bracket #12",
+          "quantity": "4",
+          "unit_price": "15.00",
+          "amount": "60.00"
+        },
+        {
+          "description": "Cable tie pack #33",
+          "quantity": "8",
+          "unit_price": "5.00",
+          "amount": "40.00"
+        }
+      ]
+    }
+  ],
+  "acme_inv0042_scan_poor.jpg": [
+    {
+      "invoice_number": "INV-0042",
+      "invoice_date": "2026-03-15",
+      "supplier_name": "Acme Industrial Supply",
+      "customer_name": "Northwind Traders",
+      "subtotal": "100.00",
+      "tax": "10.00",
+      "total": "110.00",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Steel bracket #12",
+          "quantity": "4",
+          "unit_price": "15.00",
+          "amount": "60.00"
+        },
+        {
+          "description": "Cable tie pack #33",
+          "quantity": "8",
+          "unit_price": "5.00",
+          "amount": "40.00"
+        }
+      ]
+    }
+  ],
+  "multi_invoice.pdf": [
+    {
+      "invoice_number": "MI-0101",
+      "invoice_date": "2026-09-10",
+      "supplier_name": "Acme Industrial Supply",
+      "customer_name": "Globex Corporation",
+      "subtotal": "3297.72",
+      "tax": "329.77",
+      "total": "3627.49",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Maintenance visit #51",
+          "quantity": "7",
+          "unit_price": "81.39",
+          "amount": "569.73"
+        },
+        {
+          "description": "Cable tie pack #99",
+          "quantity": "6",
+          "unit_price": "170.36",
+          "amount": "1022.16"
+        },
+        {
+          "description": "Freight charge #11",
+          "quantity": "1",
+          "unit_price": "131.04",
+          "amount": "131.04"
+        },
+        {
+          "description": "LED panel #86",
+          "quantity": "7",
+          "unit_price": "224.97",
+          "amount": "1574.79"
+        }
+      ]
+    },
+    {
+      "invoice_number": "MI-0102",
+      "invoice_date": "2026-06-10",
+      "supplier_name": "Granite Peak Services",
+      "customer_name": "Initech Solutions",
+      "subtotal": "1968.64",
+      "tax": "196.86",
+      "total": "2165.50",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Packing crate #64",
+          "quantity": "6",
+          "unit_price": "199.85",
+          "amount": "1199.10"
+        },
+        {
+          "description": "Packing crate #61",
+          "quantity": "3",
+          "unit_price": "11.98",
+          "amount": "35.94"
+        },
+        {
+          "description": "Safety gloves #89",
+          "quantity": "5",
+          "unit_price": "146.72",
+          "amount": "733.60"
+        }
+      ]
+    },
+    {
+      "invoice_number": "MI-0103",
+      "invoice_date": "2026-01-04",
+      "supplier_name": "Acme Industrial Supply",
+      "customer_name": "Initech Solutions",
+      "subtotal": "1361.58",
+      "tax": "136.16",
+      "total": "1497.74",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Steel bracket #66",
+          "quantity": "2",
+          "unit_price": "46.83",
+          "amount": "93.66"
+        },
+        {
+          "description": "Packing crate #47",
+          "quantity": "8",
+          "unit_price": "158.49",
+          "amount": "1267.92"
+        }
+      ]
+    }
+  ],
+  "bad_total.pdf": [
+    {
+      "invoice_number": "BAD-0001",
+      "invoice_date": "2026-05-21",
+      "supplier_name": "Delta Office Partners",
+      "customer_name": "Initech Solutions",
+      "subtotal": "2624.24",
+      "tax": "262.42",
+      "total": "2899.16",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Packing crate #17",
+          "quantity": "8",
+          "unit_price": "110.43",
+          "amount": "883.44"
+        },
+        {
+          "description": "Printer toner #92",
+          "quantity": "10",
+          "unit_price": "174.08",
+          "amount": "1740.80"
+        }
+      ]
+    }
+  ],
+  "missing_tax.pdf": [
+    {
+      "invoice_number": "NT-0001",
+      "invoice_date": "2026-11-26",
+      "supplier_name": "Evergreen Foods Ltd",
+      "customer_name": "Globex Corporation",
+      "subtotal": "1649.55",
+      "tax": null,
+      "total": "1814.51",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Cable tie pack #65",
+          "quantity": "5",
+          "unit_price": "248.66",
+          "amount": "1243.30"
+        },
+        {
+          "description": "Printer toner #13",
+          "quantity": "5",
+          "unit_price": "81.25",
+          "amount": "406.25"
+        }
+      ]
+    }
+  ],
+  "sheet_multi.xlsx": [
+    {
+      "invoice_number": "000123",
+      "invoice_date": "2026-02-27",
+      "supplier_name": "Harbor Lane Printing",
+      "customer_name": "Northwind Traders",
+      "subtotal": "3864.65",
+      "tax": "386.46",
+      "total": "4251.11",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Safety gloves #16",
+          "quantity": "3",
+          "unit_price": "13.17",
+          "amount": "39.51"
+        },
+        {
+          "description": "Safety gloves #76",
+          "quantity": "8",
+          "unit_price": "212.17",
+          "amount": "1697.36"
+        },
+        {
+          "description": "Cable tie pack #78",
+          "quantity": "7",
+          "unit_price": "40.08",
+          "amount": "280.56"
+        },
+        {
+          "description": "Freight charge #73",
+          "quantity": "2",
+          "unit_price": "120.29",
+          "amount": "240.58"
+        },
+        {
+          "description": "Office chair #96",
+          "quantity": "8",
+          "unit_price": "200.83",
+          "amount": "1606.64"
+        }
+      ]
+    },
+    {
+      "invoice_number": "000124",
+      "invoice_date": "2026-09-14",
+      "supplier_name": "Fjord Tech Components",
+      "customer_name": "Contoso Retail",
+      "subtotal": "924.99",
+      "tax": "92.50",
+      "total": "1017.49",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "LED panel #69",
+          "quantity": "3",
+          "unit_price": "137.71",
+          "amount": "413.13"
+        },
+        {
+          "description": "Packing crate #97",
+          "quantity": "3",
+          "unit_price": "170.62",
+          "amount": "511.86"
+        }
+      ]
+    }
+  ],
+  "invoices_semicolon.csv": [
+    {
+      "invoice_number": "000123",
+      "invoice_date": "2026-02-27",
+      "supplier_name": "Harbor Lane Printing",
+      "customer_name": "Northwind Traders",
+      "subtotal": "3864.65",
+      "tax": "386.46",
+      "total": "4251.11",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Safety gloves #16",
+          "quantity": "3",
+          "unit_price": "13.17",
+          "amount": "39.51"
+        },
+        {
+          "description": "Safety gloves #76",
+          "quantity": "8",
+          "unit_price": "212.17",
+          "amount": "1697.36"
+        },
+        {
+          "description": "Cable tie pack #78",
+          "quantity": "7",
+          "unit_price": "40.08",
+          "amount": "280.56"
+        },
+        {
+          "description": "Freight charge #73",
+          "quantity": "2",
+          "unit_price": "120.29",
+          "amount": "240.58"
+        },
+        {
+          "description": "Office chair #96",
+          "quantity": "8",
+          "unit_price": "200.83",
+          "amount": "1606.64"
+        }
+      ]
+    },
+    {
+      "invoice_number": "000124",
+      "invoice_date": "2026-09-14",
+      "supplier_name": "Fjord Tech Components",
+      "customer_name": "Contoso Retail",
+      "subtotal": "924.99",
+      "tax": "92.50",
+      "total": "1017.49",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "LED panel #69",
+          "quantity": "3",
+          "unit_price": "137.71",
+          "amount": "413.13"
+        },
+        {
+          "description": "Packing crate #97",
+          "quantity": "3",
+          "unit_price": "170.62",
+          "amount": "511.86"
+        }
+      ]
+    }
+  ]
+}

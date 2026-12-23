@@ -1,0 +1,8 @@
+Invoice No;Date;Vendor;Client;Item;Qty;Price;Amount;Subtotal;Tax;Total;Currency
+000123;2026-02-27;Harbor Lane Printing;Northwind Traders;Safety gloves #16;3;13.17;39.51;3864.65;386.46;4251.11;USD
+000123;2026-02-27;Harbor Lane Printing;Northwind Traders;Safety gloves #76;8;212.17;1697.36;3864.65;386.46;4251.11;USD
+000123;2026-02-27;Harbor Lane Printing;Northwind Traders;Cable tie pack #78;7;40.08;280.56;3864.65;386.46;4251.11;USD
+000123;2026-02-27;Harbor Lane Printing;Northwind Traders;Freight charge #73;2;120.29;240.58;3864.65;386.46;4251.11;USD
+000123;2026-02-27;Harbor Lane Printing;Northwind Traders;Office chair #96;8;200.83;1606.64;3864.65;386.46;4251.11;USD
+000124;2026-09-14;Fjord Tech Components;Contoso Retail;LED panel #69;3;137.71;413.13;924.99;92.50;1017.49;USD
+000124;2026-09-14;Fjord Tech Components;Contoso Retail;Packing crate #97;3;170.62;511.86;924.99;92.50;1017.49;USD
