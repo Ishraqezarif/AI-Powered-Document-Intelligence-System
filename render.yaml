@@ -46,3 +46,4 @@ databases:
   - name: docintel-db
     plan: basic-256mb
     postgresMajorVersion: "16"
+    ipAllowList: []                  # internal access only
