@@ -80,6 +80,8 @@ Security hardening (2 rounds, from automated review): opt-in demo users with leg
 
 Render deploy TODO: after the first deploy, send requests with a spoofed X-Forwarded-For to the live site, observe which header value reaches the edge, and add a Render mode to frontend/edge.mjs so the per-address login limits use the real client IP (until then all Render visitors share the private-address bucket).
 
+Deployment status: the frontend is deployed on Vercel (project `docintel-web`, root `frontend`) with `BACKEND_URL=https://placeholder.invalid`, so the pages load (/login 200) but API calls return 502. Backend host chosen: Oracle Cloud Always Free VM running `docker compose up` (not yet created). Once it exists: set `BACKEND_URL` in Vercel (production) to the VM's public https URL, set `CSRF_TRUSTED_ORIGINS` and `COOKIE_SECURE=1` on the backend, redeploy. Vercel does not run `frontend/edge.mjs`, so check which forwarded header reaches the backend before relying on per-address login limits. `render.yaml` stays as an alternative (paid).
+
 Remaining:
 1. Not verified: ambiguous-pairing screen in browser; reindex-after-correction visible in semantic search; continuation-page invoice with live LLM; clean setup from a fresh clone; mermaid rendering.
 2. Narrated walkthrough recording (only the unnarrated Playwright video exists).
