@@ -54,8 +54,9 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 25,
     "EXCEPTION_HANDLER": "core.errors.handler",
+    "NUM_PROXIES": int(E("NUM_PROXIES", "") or "0"),  # 0 = ignore X-Forwarded-For (DRF trusts it fully when None)
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.UserRateThrottle", "rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": "30/min", "login": "10/min", "login_user": "5/min", "upload": E("THROTTLE_UPLOAD", "60/min")},
+    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": "30/min", "login": "10/min", "upload": E("THROTTLE_UPLOAD", "60/min")},
 }
 SPECTACULAR_SETTINGS = {"TITLE": "Document Intelligence API", "VERSION": "1.0.0", "SERVE_INCLUDE_SCHEMA": False}
 
@@ -79,6 +80,10 @@ MAX_BATCH_FILES = int(E("MAX_BATCH_FILES", "50"))
 MAX_PDF_PAGES = int(E("MAX_PDF_PAGES", "1500"))
 MAX_IMAGE_PIXELS = int(E("MAX_IMAGE_PIXELS", "60000000"))
 MAX_SHEET_ROWS = int(E("MAX_SHEET_ROWS", "200000"))
+LOGIN_FAIL_WINDOW_S = int(E("LOGIN_FAIL_WINDOW_S", "900"))
+LOGIN_FAILS_PER_USER_IP = int(E("LOGIN_FAILS_PER_USER_IP", "5"))
+LOGIN_FAILS_PER_USER = int(E("LOGIN_FAILS_PER_USER", "50"))
+LOGIN_DEVICE_MAX_AGE_S = int(E("LOGIN_DEVICE_MAX_AGE_S", str(90 * 24 * 3600)))
 MAX_WORKBOOK_CELLS = int(E("MAX_WORKBOOK_CELLS", "5000000"))
 MAX_WORKBOOK_CHARS = int(E("MAX_WORKBOOK_CHARS", "100000000"))
 MAX_ZIP_RATIO = int(E("MAX_ZIP_RATIO", "200"))

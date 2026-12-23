@@ -76,6 +76,8 @@ Bugs found by tests and fixed: grounding kept a bare-quantity phantom line item;
 
 Done since: 1,000-page benchmark + kill/resume (docs/benchmarks), labelled evaluation (AI/evaluation/), README, architecture, ai-disclosure. Worker now re-enqueues interrupted documents on start (config/celery.py); LLM_MAX_RPM raised to 10 (no 429 seen in the 35-file eval).
 
+Security hardening (2 rounds, from automated review): opt-in demo users with legacy-password disabling, login CSRF, failure-only login limits with known-device cookie, X-Forwarded-For not trusted by default (verified live: spoofed header does not reset the limit), backend port bound to localhost, pre-render pixel checks, workbook/CSV budgets. 92 pytest + 9 Playwright pass.
+
 Remaining:
 1. Not verified: ambiguous-pairing screen in browser; reindex-after-correction visible in semantic search; continuation-page invoice with live LLM; clean setup from a fresh clone; mermaid rendering.
 2. Narrated walkthrough recording (only the unnarrated Playwright video exists).

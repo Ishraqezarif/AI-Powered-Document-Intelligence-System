@@ -133,13 +133,60 @@ class LoginThrottle(SimpleRateThrottle):
         return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}
 
 
-class LoginUserThrottle(SimpleRateThrottle):
-    """Limits guesses per username regardless of source IP (the proxy hides real client IPs)."""
-    scope = "login_user"
+DEVICE_COOKIE = "known_device"
 
-    def get_cache_key(self, request, view):
-        name = str(request.data.get("username") or "").strip().lower()[:150] if hasattr(request.data, "get") else ""
-        return self.cache_format % {"scope": self.scope, "ident": name or "-"}
+
+class LoginFailureLimiter:
+    """Counts FAILED logins only (after the CSRF check), so normal use never fills a bucket.
+    - A browser that signed in before carries a signed `known_device` cookie for that username; its failures are
+      counted in its own bucket, so an attacker cannot lock a real user out of a browser they already used.
+    - Other requests: strict bucket on username + client IP (LOGIN_FAILS_PER_USER_IP per window) plus a
+      username-wide backstop (LOGIN_FAILS_PER_USER) against distributed guessing.
+    The client IP only reflects X-Forwarded-For when NUM_PROXIES is set; set it only behind a proxy that
+    overwrites that header (the bundled Next.js proxy passes it through, so it is not trusted by default)."""
+
+    def __init__(self, request):
+        from django.core.cache import cache
+        self.cache = cache
+        self.name = str(request.data.get("username") or "").strip().lower()[:150]
+        dev = self._device(request)
+        if dev:
+            self.keys = {f"loginfail:u:{self.name}:dev:{dev}": settings.LOGIN_FAILS_PER_USER_IP}
+        else:
+            ip = LoginThrottle().get_ident(request)
+            self.keys = {f"loginfail:u:{self.name}:ip:{ip}": settings.LOGIN_FAILS_PER_USER_IP,
+                         f"loginfail:u:{self.name}": settings.LOGIN_FAILS_PER_USER}
+
+    def _device(self, request):
+        from django.core import signing
+        raw = request.COOKIES.get(DEVICE_COOKIE)
+        if not raw:
+            return None
+        try:
+            name, token = signing.loads(raw, salt="login-device", max_age=settings.LOGIN_DEVICE_MAX_AGE_S).split(":", 1)
+        except (signing.BadSignature, ValueError):
+            return None
+        return token if name == self.name else None
+
+    def blocked(self):
+        return any((self.cache.get(k) or 0) >= limit for k, limit in self.keys.items())
+
+    def fail(self):
+        for k in self.keys:
+            if not self.cache.add(k, 1, settings.LOGIN_FAIL_WINDOW_S):
+                try:
+                    self.cache.incr(k)
+                except ValueError:
+                    self.cache.set(k, 1, settings.LOGIN_FAIL_WINDOW_S)
+
+    def success(self, response):
+        import secrets
+        from django.core import signing
+        self.cache.delete(next(iter(self.keys)))
+        value = signing.dumps(f"{self.name}:{secrets.token_urlsafe(12)}", salt="login-device")
+        response.set_cookie(DEVICE_COOKIE, value, max_age=settings.LOGIN_DEVICE_MAX_AGE_S, httponly=True,
+                            samesite="Lax", secure=settings.SESSION_COOKIE_SECURE)
+        return response
 
 
 def enforce_csrf(request):
@@ -154,14 +201,19 @@ def enforce_csrf(request):
 @api_view(["POST"])
 @parser_classes([JSONParser])
 @permission_classes([AllowAny])
-@throttle_classes([LoginThrottle, LoginUserThrottle])
+@throttle_classes([LoginThrottle])
 def login_view(request):
     enforce_csrf(request)
+    limiter = LoginFailureLimiter(request)
+    if limiter.blocked():
+        from rest_framework.exceptions import Throttled
+        raise Throttled(wait=settings.LOGIN_FAIL_WINDOW_S, detail="Too many failed sign-in attempts. Try again later.")
     user = authenticate(request, username=request.data.get("username"), password=request.data.get("password"))
     if not user:
+        limiter.fail()
         raise ValidationError({"detail": "Invalid username or password."})
     login(request, user)
-    return Response({"username": user.username, "csrf": get_token(request)})
+    return limiter.success(Response({"username": user.username, "csrf": get_token(request)}))
 
 
 @api_view(["POST"])
@@ -334,6 +386,8 @@ class DocSourceView(APIView):
                     dpi = 100
                     while dpi > 20 and int(pg.rect.width / 72 * dpi) * int(pg.rect.height / 72 * dpi) > settings.MAX_IMAGE_PIXELS // 4:
                         dpi = dpi // 2  # huge page sizes get a smaller preview instead of a huge bitmap
+                    if int(pg.rect.width / 72 * dpi) * int(pg.rect.height / 72 * dpi) > settings.MAX_IMAGE_PIXELS // 4:
+                        raise ValidationError({"page": "Page is too large to preview."})
                     pix = pg.get_pixmap(dpi=dpi, alpha=False)
                     data = pix.tobytes("png")
                 finally:

@@ -53,7 +53,7 @@ curl -s -b jar -H "X-CSRFToken: $T" -H "Content-Type: application/json" \
 
 ## Tests and evaluation
 ```bash
-# backend (86 tests; needs the stack's db/redis not to be running a heavy job)
+# backend (92 tests; needs the stack's db/redis not to be running a heavy job)
 docker compose run --rm -T -v "${PWD}/backend:/app" -v "${PWD}/fixtures:/fixtures" -e FIXTURES_DIR=/fixtures backend python -m pytest -v
 # browser end-to-end (stack up on :3000; records video)
 cd frontend && npm ci && npx playwright install chromium && npx playwright test
@@ -77,6 +77,13 @@ All settings are in `.env.example` with comments: LLM endpoint/model/`LLM_MAX_RP
 - **Semantic search returns 503**: the embedding model has not downloaded yet (needs internet on first start); keyword search keeps working.
 - **Frontend shows 400 from the API**: add the host to `DJANGO_ALLOWED_HOSTS` (it must include `backend`).
 - **Windows**: if `docker` is not found, add `C:\Program Files\Docker\Docker\resources\bin` (or `%LOCALAPPDATA%\Programs\DockerDesktop\resources\bin`) to PATH; WSL2 must be installed.
+
+## Security notes
+- Sign-in: CSRF is required; only failed attempts are counted (5 per username and address, 50 per username, per 15 minutes). A browser that signed in before gets a signed `known_device` cookie with its own counter, so someone guessing a password cannot lock the real user out of that browser.
+- `X-Forwarded-For` is ignored (`NUM_PROXIES=0`) because the bundled Next.js proxy passes it through unchanged. Behind a hosting edge that overwrites it, set `NUM_PROXIES` to the number of such proxies.
+- The backend port is bound to `127.0.0.1`; outside traffic should come through the frontend.
+- Demo users: off unless `SEED_DEMO=1`. With it off, demo users that still have an old published default password are disabled at start.
+- Upload limits: file size, signature check, PDF page count, rendered-page and per-frame pixel limits (checked before rendering), and a cell/character budget per workbook or CSV.
 
 ## Limitations and trade-offs
 Synthetic-data evaluation only; single LLM endpoint; invoices (not general documents) are the target schema; English-language OCR; the demo users and session cookies are for local use; no independent security audit. See [docs/architecture.md](docs/architecture.md) for design decisions.

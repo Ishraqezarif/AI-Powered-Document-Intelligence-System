@@ -272,13 +272,45 @@ def test_login_requires_csrf_token(user):
     assert r.status_code == 403
 
 
-def test_login_throttled_per_username():
+def test_failed_logins_limited_per_user_and_ip(user, settings):
     from rest_framework.test import APIClient
-    codes = []
-    for i in range(8):
-        c = APIClient()  # different clients, same username
-        codes.append(c.post("/api/v1/auth/login", {"username": "victim", "password": f"bad{i}"}, format="json").status_code)
-    assert 429 in codes
+    settings.LOGIN_FAILS_PER_USER_IP = 3
+    a = APIClient(REMOTE_ADDR="10.0.0.1")
+    codes = [a.post("/api/v1/auth/login", {"username": "u1", "password": "bad"}, format="json").status_code for _ in range(4)]
+    assert codes == [400, 400, 400, 429]
+    # the correct password is refused from the blocked source too ...
+    assert a.post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code == 429
+    # ... but the real user on another address is not locked out
+    b = APIClient(REMOTE_ADDR="10.0.0.2")
+    assert b.post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code == 200
+
+
+def test_known_device_not_locked_out_by_attacker_on_same_ip(user, settings):
+    from rest_framework.test import APIClient
+    settings.LOGIN_FAILS_PER_USER_IP = 3
+    real = APIClient(REMOTE_ADDR="10.9.0.1")
+    assert real.post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code == 200
+    assert "known_device" in real.cookies
+    real.post("/api/v1/auth/logout")
+    attacker = APIClient(REMOTE_ADDR="10.9.0.1")  # same (proxy) address, no device cookie
+    codes = [attacker.post("/api/v1/auth/login", {"username": "u1", "password": "bad"}, format="json").status_code for _ in range(5)]
+    assert codes[-1] == 429
+    assert real.post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code == 200
+
+
+def test_successful_logins_do_not_count(user, settings):
+    from rest_framework.test import APIClient
+    settings.LOGIN_FAILS_PER_USER_IP = 2
+    for _ in range(5):
+        assert APIClient().post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code == 200
+
+
+def test_failed_logins_backstop_per_username(user, settings):
+    from rest_framework.test import APIClient
+    settings.LOGIN_FAILS_PER_USER_IP, settings.LOGIN_FAILS_PER_USER = 100, 4
+    for i in range(4):
+        APIClient(REMOTE_ADDR=f"10.0.1.{i}").post("/api/v1/auth/login", {"username": "u1", "password": "bad"}, format="json")
+    assert APIClient(REMOTE_ADDR="10.0.2.1").post("/api/v1/auth/login", {"username": "u1", "password": "bad"}, format="json").status_code == 429
 
 
 def test_seed_demo_is_opt_in(monkeypatch, db):
@@ -290,3 +322,36 @@ def test_seed_demo_is_opt_in(monkeypatch, db):
     monkeypatch.setenv("SEED_DEMO", "1"); monkeypatch.setenv("DEMO_PASSWORD", "pw-for-test-only")
     call_command("seed_demo")
     assert get_user_model().objects.get(username="demo").check_password("pw-for-test-only")
+
+
+def test_seed_demo_disables_legacy_default_password(monkeypatch, db):
+    from django.contrib.auth import get_user_model
+    from django.core.management import call_command
+    U = get_user_model()
+    U.objects.create_user("demo", password="demo12345")
+    U.objects.create_user("other", password="a-strong-custom-one")
+    monkeypatch.delenv("SEED_DEMO", raising=False)
+    call_command("seed_demo")
+    assert not U.objects.get(username="demo").has_usable_password()
+    assert U.objects.get(username="other").check_password("a-strong-custom-one")  # not a published default: untouched
+    monkeypatch.setenv("SEED_DEMO", "1"); monkeypatch.setenv("DEMO_PASSWORD", "rotated-pw")
+    call_command("seed_demo")
+    assert U.objects.get(username="demo").check_password("rotated-pw")
+
+
+def test_csv_and_workbook_budget(tmp_path, settings):
+    import pytest as _p
+    from core.pipeline import readers
+    settings.MAX_WORKBOOK_CELLS = 50
+    f = tmp_path / "big.csv"
+    f.write_text("\n".join(",".join(f"v{r}{c}" for c in range(10)) for r in range(20)))
+    with _p.raises(readers.Unreadable):
+        list(readers.csv_sheets(str(f)))
+
+
+def test_spoofed_forwarded_for_does_not_reset_login_limit(user, settings):
+    from rest_framework.test import APIClient
+    settings.LOGIN_FAILS_PER_USER_IP = 3
+    codes = [APIClient(REMOTE_ADDR="10.7.0.1", HTTP_X_FORWARDED_FOR=f"9.9.9.{i}").post(
+        "/api/v1/auth/login", {"username": "u1", "password": "bad"}, format="json").status_code for i in range(4)]
+    assert codes[-1] == 429

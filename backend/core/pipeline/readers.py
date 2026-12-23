@@ -219,6 +219,7 @@ def xls_sheets(path):
         wb = xlrd.open_workbook(path, formatting_info=False)
     except Exception as e:
         raise Unreadable(f"Legacy Excel file is corrupt or unreadable: {e}")
+    budget = {"cells": 0, "chars": 0}
     for idx, sh in enumerate(wb.sheets(), 1):
         rows, warnings = [], []
         for r in range(min(sh.nrows, settings.MAX_SHEET_ROWS)):
@@ -241,6 +242,7 @@ def xls_sheets(path):
                 else:
                     v = str(cell.value)
                 if v is not None:
+                    _check_budget(budget, v)
                     vals[f"{_col(c + 1)}{r + 1}"] = v
             if vals:
                 rows.append({"row": r + 1, "cells": vals})
@@ -265,13 +267,18 @@ def csv_sheets(path):
     except csv.Error:
         dialect = csv.excel
     rows, warnings = [], [f"encoding_{enc}", f"delimiter_{dialect.delimiter!r}"]
+    budget = {"cells": 0, "chars": 0}
     csv.field_size_limit(1 << 20)
     with open(path, newline="", encoding=enc, errors="replace") as f:  # streaming
         for r_i, rec in enumerate(csv.reader(f, dialect), 1):
             if r_i > settings.MAX_SHEET_ROWS:
                 warnings.append(f"row_limit_{settings.MAX_SHEET_ROWS}_reached")
                 break
-            vals = {f"{_col(c + 1)}{r_i}": v for c, v in enumerate(rec) if v.strip() != ""}
+            vals = {}
+            for c, v in enumerate(rec):
+                if v.strip() != "":
+                    _check_budget(budget, v)
+                    vals[f"{_col(c + 1)}{r_i}"] = v
             if vals:
                 rows.append({"row": r_i, "cells": vals})
     yield _sheet_unit(1, "CSV", rows, warnings)
