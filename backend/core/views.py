@@ -164,7 +164,7 @@ class LoginFailureLimiter:
       counted in its own bucket, so an attacker cannot lock a real user out of a browser they already used.
     - Other requests: strict bucket on username + client IP (LOGIN_FAILS_PER_USER_IP per window) plus a
       username-wide backstop (LOGIN_FAILS_PER_USER) against distributed guessing, plus a per-address cap across
-      all usernames (LOGIN_FAILS_PER_IP) against password spraying.
+      all usernames (LOGIN_FAILS_PER_IP) against password spraying, applied only when NUM_PROXIES > 0.
     The client IP only reflects X-Forwarded-For when NUM_PROXIES is set; set it only behind a proxy that
     overwrites that header (the bundled Next.js proxy passes it through, so it is not trusted by default)."""
 
@@ -178,8 +178,11 @@ class LoginFailureLimiter:
         else:
             ip = LoginThrottle().get_ident(request)
             self.keys = {f"loginfail:u:{self.name}:ip:{ip}": settings.LOGIN_FAILS_PER_USER_IP,
-                         f"loginfail:u:{self.name}": settings.LOGIN_FAILS_PER_USER,
-                         f"loginfail:ip:{ip}": settings.LOGIN_FAILS_PER_IP}  # spraying many usernames from one address
+                         f"loginfail:u:{self.name}": settings.LOGIN_FAILS_PER_USER}
+            if settings.REST_FRAMEWORK.get("NUM_PROXIES"):
+                # Spraying many usernames from one address. Only when addresses are real client IPs: behind the
+                # bundled proxy everyone shares one address and this bucket would lock out every new user.
+                self.keys[f"loginfail:ip:{ip}"] = settings.LOGIN_FAILS_PER_IP
 
     def blocked(self):
         return any((self.cache.get(k) or 0) >= limit for k, limit in self.keys.items())

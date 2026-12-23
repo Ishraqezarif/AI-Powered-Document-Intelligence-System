@@ -53,7 +53,7 @@ curl -s -b jar -H "X-CSRFToken: $T" -H "Content-Type: application/json" \
 
 ## Tests and evaluation
 ```bash
-# backend (96 tests; needs the stack's db/redis not to be running a heavy job)
+# backend (97 tests; needs the stack's db/redis not to be running a heavy job)
 docker compose run --rm -T -v "${PWD}/backend:/app" -v "${PWD}/fixtures:/fixtures" -e FIXTURES_DIR=/fixtures backend python -m pytest -v
 # browser end-to-end (stack up on :3000; records video)
 cd frontend && npm ci && npx playwright install chromium && npx playwright test
@@ -79,7 +79,7 @@ All settings are in `.env.example` with comments: LLM endpoint/model/`LLM_MAX_RP
 - **Windows**: if `docker` is not found, add `C:\Program Files\Docker\Docker\resources\bin` (or `%LOCALAPPDATA%\Programs\DockerDesktop\resources\bin`) to PATH; WSL2 must be installed.
 
 ## Security notes
-- Sign-in: CSRF is required; only failed attempts are counted (5 per username and address, 50 per username, 30 per address across all usernames, per 15 minutes). A browser that signed in before gets a signed `known_device` cookie with its own counter, so someone guessing a password cannot lock the real user out of that browser. The coarse per-address cap on sign-in requests (`THROTTLE_LOGIN`, 30/min) is shared by everyone behind the proxy, so known devices are counted in their own per-username bucket instead.
+- Sign-in: CSRF is required; only failed attempts are counted (5 per username and address, 50 per username, per 15 minutes; plus 30 per address across all usernames when `NUM_PROXIES` > 0, i.e. when the address is the real client IP). A browser that signed in before gets a signed `known_device` cookie with its own counter, so someone guessing a password cannot lock the real user out of that browser. The coarse per-address cap on sign-in requests (`THROTTLE_LOGIN`, 30/min) is shared by everyone behind the proxy, so known devices are counted in their own per-username bucket instead.
 - `X-Forwarded-For` is ignored (`NUM_PROXIES=0`) because the bundled Next.js proxy passes it through unchanged. Behind a hosting edge that overwrites it, set `NUM_PROXIES` to the number of such proxies.
 - The backend port is bound to `127.0.0.1`; outside traffic should come through the frontend.
 - Demo users: off unless `SEED_DEMO=1`. With it off, demo users that still have an old published default password are disabled at start.
