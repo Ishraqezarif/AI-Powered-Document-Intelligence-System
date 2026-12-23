@@ -355,3 +355,14 @@ def test_spoofed_forwarded_for_does_not_reset_login_limit(user, settings):
     codes = [APIClient(REMOTE_ADDR="10.7.0.1", HTTP_X_FORWARDED_FOR=f"9.9.9.{i}").post(
         "/api/v1/auth/login", {"username": "u1", "password": "bad"}, format="json").status_code for i in range(4)]
     assert codes[-1] == 429
+
+
+def test_seed_demo_rotates_legacy_password_when_no_password_configured(monkeypatch, db):
+    from django.contrib.auth import get_user_model
+    from django.core.management import call_command
+    U = get_user_model()
+    U.objects.create_user("demo", password="demo12345")
+    monkeypatch.setenv("SEED_DEMO", "1"); monkeypatch.delenv("DEMO_PASSWORD", raising=False)
+    call_command("seed_demo")
+    u = U.objects.get(username="demo")
+    assert u.has_usable_password() and not u.check_password("demo12345")

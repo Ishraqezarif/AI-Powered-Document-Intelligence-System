@@ -53,7 +53,7 @@ curl -s -b jar -H "X-CSRFToken: $T" -H "Content-Type: application/json" \
 
 ## Tests and evaluation
 ```bash
-# backend (92 tests; needs the stack's db/redis not to be running a heavy job)
+# backend (93 tests; needs the stack's db/redis not to be running a heavy job)
 docker compose run --rm -T -v "${PWD}/backend:/app" -v "${PWD}/fixtures:/fixtures" -e FIXTURES_DIR=/fixtures backend python -m pytest -v
 # browser end-to-end (stack up on :3000; records video)
 cd frontend && npm ci && npx playwright install chromium && npx playwright test

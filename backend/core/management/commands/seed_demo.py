@@ -31,7 +31,7 @@ class Command(BaseCommand):
                 if created or not u.check_password(pw):
                     u.set_password(pw); u.save()
                     self.stdout.write(f"{'created' if created else 'updated password for'} {name}")
-            elif created or not u.has_usable_password():
+            elif created or not u.has_usable_password() or u.check_password(LEGACY_DEFAULTS[name]):
                 pw = secrets.token_urlsafe(12)
                 u.set_password(pw); u.save()
                 self.stdout.write(f"{name} password generated: {pw}")
