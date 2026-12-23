@@ -260,7 +260,13 @@ def test_source_preview_and_download_headers(up, client):
 
 
 def test_login_is_rate_limited(user):
-    c = APIClient(); codes = [c.post("/api/v1/auth/login", {"username": "u1", "password": "x"}, format="json").status_code for _ in range(12)]
+    from core.views import LoginThrottle
+    old = LoginThrottle.THROTTLE_RATES
+    LoginThrottle.THROTTLE_RATES = {**old, "login": "10/min"}
+    try:
+        c = APIClient(); codes = [c.post("/api/v1/auth/login", {"username": "u1", "password": "x"}, format="json").status_code for _ in range(12)]
+    finally:
+        LoginThrottle.THROTTLE_RATES = old
     assert 429 in codes
 
 
@@ -366,3 +372,20 @@ def test_seed_demo_rotates_legacy_password_when_no_password_configured(monkeypat
     call_command("seed_demo")
     u = U.objects.get(username="demo")
     assert u.has_usable_password() and not u.check_password("demo12345")
+
+
+def test_known_device_exempt_from_shared_address_cap(user, settings):
+    from core.views import LoginThrottle
+    from rest_framework.test import APIClient
+    real = APIClient(REMOTE_ADDR="10.5.0.1")
+    assert real.post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code == 200
+    old = LoginThrottle.THROTTLE_RATES
+    LoginThrottle.THROTTLE_RATES = {**old, "login": "3/min"}
+    try:
+        flood = APIClient(REMOTE_ADDR="10.5.0.1")  # attacker on the same (proxy) address, many usernames
+        codes = [flood.post("/api/v1/auth/login", {"username": f"x{i}", "password": "bad"}, format="json").status_code for i in range(5)]
+        assert codes[-1] == 429
+        real.post("/api/v1/auth/logout")
+        assert real.post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code == 200
+    finally:
+        LoginThrottle.THROTTLE_RATES = old

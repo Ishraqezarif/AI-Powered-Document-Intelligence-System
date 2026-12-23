@@ -56,7 +56,7 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "core.errors.handler",
     "NUM_PROXIES": int(E("NUM_PROXIES", "") or "0"),  # 0 = ignore X-Forwarded-For (DRF trusts it fully when None)
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.UserRateThrottle", "rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": "30/min", "login": "10/min", "upload": E("THROTTLE_UPLOAD", "60/min")},
+    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": E("THROTTLE_ANON", "300/min"), "login": E("THROTTLE_LOGIN", "60/min"), "upload": E("THROTTLE_UPLOAD", "60/min")},
 }
 SPECTACULAR_SETTINGS = {"TITLE": "Document Intelligence API", "VERSION": "1.0.0", "SERVE_INCLUDE_SCHEMA": False}
 

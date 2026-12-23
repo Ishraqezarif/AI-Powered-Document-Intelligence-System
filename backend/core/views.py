@@ -126,14 +126,39 @@ def ready(request):
     return Response(checks, status=200 if ok else 503)
 
 
+DEVICE_COOKIE = "known_device"
+
+
 class LoginThrottle(SimpleRateThrottle):
+    """Coarse per-address cap on sign-in requests. Behind the bundled proxy every user shares one address, so the
+    rate is generous (THROTTLE_LOGIN) and browsers with a valid known_device cookie are exempt; the per-username
+    failure limits in LoginFailureLimiter do the real brute-force protection."""
     scope = "login"
+
+    def allow_request(self, request, view):
+        try:
+            name = str(request.data.get("username") or "").strip().lower()[:150]
+        except Exception:
+            name = ""
+        if name and known_device_token(request, name):
+            return True
+        return super().allow_request(request, view)
 
     def get_cache_key(self, request, view):
         return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}
 
 
-DEVICE_COOKIE = "known_device"
+def known_device_token(request, name):
+    """Token from a valid signed known_device cookie issued to `name`, else None."""
+    from django.core import signing
+    raw = request.COOKIES.get(DEVICE_COOKIE)
+    if not raw:
+        return None
+    try:
+        owner, token = signing.loads(raw, salt="login-device", max_age=settings.LOGIN_DEVICE_MAX_AGE_S).split(":", 1)
+    except (signing.BadSignature, ValueError):
+        return None
+    return token if owner == name else None
 
 
 class LoginFailureLimiter:
@@ -149,24 +174,13 @@ class LoginFailureLimiter:
         from django.core.cache import cache
         self.cache = cache
         self.name = str(request.data.get("username") or "").strip().lower()[:150]
-        dev = self._device(request)
+        dev = known_device_token(request, self.name)
         if dev:
             self.keys = {f"loginfail:u:{self.name}:dev:{dev}": settings.LOGIN_FAILS_PER_USER_IP}
         else:
             ip = LoginThrottle().get_ident(request)
             self.keys = {f"loginfail:u:{self.name}:ip:{ip}": settings.LOGIN_FAILS_PER_USER_IP,
                          f"loginfail:u:{self.name}": settings.LOGIN_FAILS_PER_USER}
-
-    def _device(self, request):
-        from django.core import signing
-        raw = request.COOKIES.get(DEVICE_COOKIE)
-        if not raw:
-            return None
-        try:
-            name, token = signing.loads(raw, salt="login-device", max_age=settings.LOGIN_DEVICE_MAX_AGE_S).split(":", 1)
-        except (signing.BadSignature, ValueError):
-            return None
-        return token if name == self.name else None
 
     def blocked(self):
         return any((self.cache.get(k) or 0) >= limit for k, limit in self.keys.items())
