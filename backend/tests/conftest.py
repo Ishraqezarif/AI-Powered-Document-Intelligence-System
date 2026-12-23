@@ -17,6 +17,7 @@ def _settings(settings, tmp_path):
     settings.EMBEDDINGS_ENABLED = False  # embeddings have their own live test; keep unit tests fast
     settings.LLM_MAX_RPM = 0
     settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+    settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": 0}  # tests that need a trusted proxy set it
     from django.core.cache import cache
     cache.clear()  # throttle counters must not leak between tests
     settings.LLM_API_KEY = settings.LLM_BASE_URL = settings.LLM_MODEL = ""  # tests must never reach a live provider

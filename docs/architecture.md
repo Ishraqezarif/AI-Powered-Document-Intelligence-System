@@ -3,7 +3,7 @@
 ## Components
 | Service | Technology | Role |
 |---|---|---|
-| frontend | Next.js 15 (TypeScript), port 3000 | UI. Proxies `/api/v1/*` to the backend so the browser only talks to one origin (session cookie, CSRF). |
+| frontend | Next.js 15 (TypeScript), port 3000 | UI. Proxies `/api/v1/*` to the backend so the browser only talks to one origin (session cookie, CSRF). `edge.mjs` in front of Next sets `X-Forwarded-For` to the real client address. |
 | backend | Django 5 + DRF + gunicorn, port 8000 | REST API under `/api/v1`, session auth, validation of uploads, OpenAPI via drf-spectacular. |
 | worker | Celery (Redis broker, `acks_late`, prefetch 1) | Reads, OCRs, extracts, validates, indexes. Also recomputes comparisons. |
 | db | PostgreSQL 16 + pgvector | All records, full-text index (GIN) and 384-dim embeddings (HNSW, cosine). |

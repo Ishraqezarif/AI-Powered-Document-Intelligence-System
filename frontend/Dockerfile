@@ -11,5 +11,7 @@ WORKDIR /app
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
+COPY edge.mjs ./edge.mjs
 EXPOSE 3000
-CMD ["node","server.js"]
+# Next.js listens only on localhost:3001; edge.mjs on :3000 sets X-Forwarded-For to the real client address.
+CMD ["sh","-c","PORT=3001 HOSTNAME=127.0.0.1 node server.js & exec node edge.mjs"]
