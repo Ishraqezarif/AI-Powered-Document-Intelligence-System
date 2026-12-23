@@ -382,6 +382,7 @@ def test_known_device_exempt_from_shared_address_cap(user, settings):
     old = LoginThrottle.THROTTLE_RATES
     LoginThrottle.THROTTLE_RATES = {**old, "login": "3/min"}
     try:
+        settings.LOGIN_FAILS_PER_IP = 100
         flood = APIClient(REMOTE_ADDR="10.5.0.1")  # attacker on the same (proxy) address, many usernames
         codes = [flood.post("/api/v1/auth/login", {"username": f"x{i}", "password": "bad"}, format="json").status_code for i in range(5)]
         assert codes[-1] == 429
@@ -389,3 +390,25 @@ def test_known_device_exempt_from_shared_address_cap(user, settings):
         assert real.post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code == 200
     finally:
         LoginThrottle.THROTTLE_RATES = old
+
+
+def test_known_device_still_rate_limited_in_own_bucket(user):
+    from core.views import LoginThrottle
+    from rest_framework.test import APIClient
+    real = APIClient(REMOTE_ADDR="10.6.0.1")
+    assert real.post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code == 200
+    old = LoginThrottle.THROTTLE_RATES
+    LoginThrottle.THROTTLE_RATES = {**old, "login": "3/min"}
+    try:
+        codes = [real.post("/api/v1/auth/login", {"username": "u1", "password": "pw12345678"}, format="json").status_code for _ in range(4)]
+    finally:
+        LoginThrottle.THROTTLE_RATES = old
+    assert codes[-1] == 429
+
+
+def test_password_spraying_capped_per_address(settings, db):
+    from rest_framework.test import APIClient
+    settings.LOGIN_FAILS_PER_IP = 4
+    c = APIClient(REMOTE_ADDR="10.8.0.1")
+    codes = [c.post("/api/v1/auth/login", {"username": f"user{i}", "password": "Spring2026!"}, format="json").status_code for i in range(5)]
+    assert codes[:4] == [400] * 4 and codes[4] == 429

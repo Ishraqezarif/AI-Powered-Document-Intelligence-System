@@ -56,7 +56,7 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "core.errors.handler",
     "NUM_PROXIES": int(E("NUM_PROXIES", "") or "0"),  # 0 = ignore X-Forwarded-For (DRF trusts it fully when None)
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.UserRateThrottle", "rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": E("THROTTLE_ANON", "300/min"), "login": E("THROTTLE_LOGIN", "60/min"), "upload": E("THROTTLE_UPLOAD", "60/min")},
+    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": E("THROTTLE_ANON", "300/min"), "login": E("THROTTLE_LOGIN", "30/min"), "upload": E("THROTTLE_UPLOAD", "60/min")},
 }
 SPECTACULAR_SETTINGS = {"TITLE": "Document Intelligence API", "VERSION": "1.0.0", "SERVE_INCLUDE_SCHEMA": False}
 
@@ -83,6 +83,7 @@ MAX_SHEET_ROWS = int(E("MAX_SHEET_ROWS", "200000"))
 LOGIN_FAIL_WINDOW_S = int(E("LOGIN_FAIL_WINDOW_S", "900"))
 LOGIN_FAILS_PER_USER_IP = int(E("LOGIN_FAILS_PER_USER_IP", "5"))
 LOGIN_FAILS_PER_USER = int(E("LOGIN_FAILS_PER_USER", "50"))
+LOGIN_FAILS_PER_IP = int(E("LOGIN_FAILS_PER_IP", "30"))
 LOGIN_DEVICE_MAX_AGE_S = int(E("LOGIN_DEVICE_MAX_AGE_S", str(90 * 24 * 3600)))
 MAX_WORKBOOK_CELLS = int(E("MAX_WORKBOOK_CELLS", "5000000"))
 MAX_WORKBOOK_CHARS = int(E("MAX_WORKBOOK_CHARS", "100000000"))

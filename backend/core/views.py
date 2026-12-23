@@ -131,21 +131,18 @@ DEVICE_COOKIE = "known_device"
 
 class LoginThrottle(SimpleRateThrottle):
     """Coarse per-address cap on sign-in requests. Behind the bundled proxy every user shares one address, so the
-    rate is generous (THROTTLE_LOGIN) and browsers with a valid known_device cookie are exempt; the per-username
-    failure limits in LoginFailureLimiter do the real brute-force protection."""
+    rate is generous (THROTTLE_LOGIN). Browsers with a valid known_device cookie are counted in their own bucket,
+    keyed on the username (a new token is issued on every sign-in), so floods on the shared address do not
+    affect them but they are still rate-limited. Failure limits in LoginFailureLimiter do the brute-force protection."""
     scope = "login"
 
-    def allow_request(self, request, view):
+    def get_cache_key(self, request, view):
         try:
             name = str(request.data.get("username") or "").strip().lower()[:150]
         except Exception:
             name = ""
-        if name and known_device_token(request, name):
-            return True
-        return super().allow_request(request, view)
-
-    def get_cache_key(self, request, view):
-        return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}
+        ident = f"dev:{name}" if name and known_device_token(request, name) else self.get_ident(request)
+        return self.cache_format % {"scope": self.scope, "ident": ident}
 
 
 def known_device_token(request, name):
@@ -166,7 +163,8 @@ class LoginFailureLimiter:
     - A browser that signed in before carries a signed `known_device` cookie for that username; its failures are
       counted in its own bucket, so an attacker cannot lock a real user out of a browser they already used.
     - Other requests: strict bucket on username + client IP (LOGIN_FAILS_PER_USER_IP per window) plus a
-      username-wide backstop (LOGIN_FAILS_PER_USER) against distributed guessing.
+      username-wide backstop (LOGIN_FAILS_PER_USER) against distributed guessing, plus a per-address cap across
+      all usernames (LOGIN_FAILS_PER_IP) against password spraying.
     The client IP only reflects X-Forwarded-For when NUM_PROXIES is set; set it only behind a proxy that
     overwrites that header (the bundled Next.js proxy passes it through, so it is not trusted by default)."""
 
@@ -180,7 +178,8 @@ class LoginFailureLimiter:
         else:
             ip = LoginThrottle().get_ident(request)
             self.keys = {f"loginfail:u:{self.name}:ip:{ip}": settings.LOGIN_FAILS_PER_USER_IP,
-                         f"loginfail:u:{self.name}": settings.LOGIN_FAILS_PER_USER}
+                         f"loginfail:u:{self.name}": settings.LOGIN_FAILS_PER_USER,
+                         f"loginfail:ip:{ip}": settings.LOGIN_FAILS_PER_IP}  # spraying many usernames from one address
 
     def blocked(self):
         return any((self.cache.get(k) or 0) >= limit for k, limit in self.keys.items())
