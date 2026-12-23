@@ -423,10 +423,16 @@ def test_no_cross_username_block_on_shared_proxy_address(settings, db):
     assert 429 not in codes
 
 
-def test_cross_username_cap_skipped_for_private_gateway_address(settings, db):
+def test_private_gateway_address_gets_higher_but_finite_cap(settings, db):
     from rest_framework.test import APIClient
-    settings.LOGIN_FAILS_PER_IP = 3
+    settings.LOGIN_FAILS_PER_IP, settings.LOGIN_FAILS_PER_SHARED_IP = 3, 6
     settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}
-    c = APIClient(REMOTE_ADDR="172.18.0.1")  # Docker gateway: stands for every local user
-    codes = [c.post("/api/v1/auth/login", {"username": f"s{i}", "password": "x"}, format="json").status_code for i in range(6)]
-    assert 429 not in codes
+    c = APIClient(REMOTE_ADDR="172.18.0.1")  # Docker gateway: may be many local users
+    codes = [c.post("/api/v1/auth/login", {"username": f"s{i}", "password": "x"}, format="json").status_code for i in range(8)]
+    assert codes[:6] == [400] * 6 and codes[6] == 429  # above the strict cap of 3, but still finite
+
+
+def test_unparseable_address_is_not_treated_as_shared():
+    from core.views import _is_shared_address
+    assert _is_shared_address("172.18.0.1") and _is_shared_address("127.0.0.1")
+    assert not _is_shared_address("8.8.8.8") and not _is_shared_address("not-an-ip")
