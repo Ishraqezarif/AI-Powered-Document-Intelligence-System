@@ -78,6 +78,8 @@ Done since: 1,000-page benchmark + kill/resume (docs/benchmarks), labelled evalu
 
 Security hardening (2 rounds, from automated review): opt-in demo users with legacy-password disabling, login CSRF, failure-only login limits with known-device cookie, X-Forwarded-For not trusted by default (verified live: spoofed header does not reset the limit), backend port bound to localhost, pre-render pixel checks, workbook/CSV budgets. 92 pytest + 9 Playwright pass.
 
+Render deploy TODO: after the first deploy, send requests with a spoofed X-Forwarded-For to the live site, observe which header value reaches the edge, and add a Render mode to frontend/edge.mjs so the per-address login limits use the real client IP (until then all Render visitors share the private-address bucket).
+
 Remaining:
 1. Not verified: ambiguous-pairing screen in browser; reindex-after-correction visible in semantic search; continuation-page invoice with live LLM; clean setup from a fresh clone; mermaid rendering.
 2. Narrated walkthrough recording (only the unnarrated Playwright video exists).
