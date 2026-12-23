@@ -53,7 +53,7 @@ curl -s -b jar -H "X-CSRFToken: $T" -H "Content-Type: application/json" \
 
 ## Tests and evaluation
 ```bash
-# backend (97 tests; needs the stack's db/redis not to be running a heavy job)
+# backend (98 tests; needs the stack's db/redis not to be running a heavy job)
 docker compose run --rm -T -v "${PWD}/backend:/app" -v "${PWD}/fixtures:/fixtures" -e FIXTURES_DIR=/fixtures backend python -m pytest -v
 # browser end-to-end (stack up on :3000; records video)
 cd frontend && npm ci && npx playwright install chromium && npx playwright test
@@ -79,8 +79,8 @@ All settings are in `.env.example` with comments: LLM endpoint/model/`LLM_MAX_RP
 - **Windows**: if `docker` is not found, add `C:\Program Files\Docker\Docker\resources\bin` (or `%LOCALAPPDATA%\Programs\DockerDesktop\resources\bin`) to PATH; WSL2 must be installed.
 
 ## Security notes
-- Sign-in: CSRF is required; only failed attempts are counted (5 per username and address, 50 per username, per 15 minutes; plus 30 per address across all usernames when `NUM_PROXIES` > 0, i.e. when the address is the real client IP). A browser that signed in before gets a signed `known_device` cookie with its own counter, so someone guessing a password cannot lock the real user out of that browser. The coarse per-address cap on sign-in requests (`THROTTLE_LOGIN`, 30/min) is shared by everyone behind the proxy, so known devices are counted in their own per-username bucket instead.
-- Client address: the frontend container runs a small edge (`frontend/edge.mjs`) that replaces any client-sent `X-Forwarded-For` with the real peer address, so the backend trusts exactly one proxy (`NUM_PROXIES=1`, the compose default). If another trusted proxy that overwrites the header sits in front, raise `NUM_PROXIES`; if the backend is reached directly, use `0`. On Docker Desktop all host traffic arrives from the Docker gateway address, so locally every browser still shares one address.
+- Sign-in: CSRF is required; only failed attempts are counted (5 per username and address, 50 per username, per 15 minutes; plus 30 per address across all usernames when `NUM_PROXIES` > 0 and the address is public). A browser that signed in before gets a signed `known_device` cookie with its own counter, so someone guessing a password cannot lock the real user out of that browser. The coarse per-address cap on sign-in requests (`THROTTLE_LOGIN`, 30/min) is shared by everyone behind the proxy, so known devices are counted in their own per-username bucket instead.
+- Client address: the frontend container runs a small edge (`frontend/edge.mjs`) that replaces any client-sent `X-Forwarded-For` with the real peer address. `NUM_PROXIES` defaults to `0` (header ignored) because on Docker Desktop every browser arrives from the same gateway address; on a Linux server where the frontend sees real client addresses set `NUM_PROXIES=1`. Behind your own proxy, add its IP to `EDGE_TRUSTED_PEERS` on the frontend and raise `NUM_PROXIES` by one. The cross-username failure cap is skipped for private or loopback addresses even when enabled.
 - The backend port is bound to `127.0.0.1`; outside traffic should come through the frontend.
 - Demo users: off unless `SEED_DEMO=1`. With it off, demo users that still have an old published default password are disabled at start.
 - Upload limits: file size, signature check, PDF page count, rendered-page and per-frame pixel limits (checked before rendering), and a cell/character budget per workbook or CSV.

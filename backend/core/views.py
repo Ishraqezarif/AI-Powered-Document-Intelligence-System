@@ -129,6 +129,16 @@ def ready(request):
 DEVICE_COOKIE = "known_device"
 
 
+def _is_shared_address(ip):
+    """Private, loopback or link-local addresses (e.g. a Docker gateway) stand for many users, never one client."""
+    import ipaddress
+    try:
+        a = ipaddress.ip_address(ip)
+    except ValueError:
+        return True
+    return a.is_private or a.is_loopback or a.is_link_local
+
+
 class LoginThrottle(SimpleRateThrottle):
     """Coarse per-address cap on sign-in requests. Behind the bundled proxy every user shares one address, so the
     rate is generous (THROTTLE_LOGIN). Browsers with a valid known_device cookie are counted in their own bucket,
@@ -179,7 +189,7 @@ class LoginFailureLimiter:
             ip = LoginThrottle().get_ident(request)
             self.keys = {f"loginfail:u:{self.name}:ip:{ip}": settings.LOGIN_FAILS_PER_USER_IP,
                          f"loginfail:u:{self.name}": settings.LOGIN_FAILS_PER_USER}
-            if settings.REST_FRAMEWORK.get("NUM_PROXIES"):
+            if settings.REST_FRAMEWORK.get("NUM_PROXIES") and not _is_shared_address(ip):
                 # Spraying many usernames from one address. Only when addresses are real client IPs: behind the
                 # bundled proxy everyone shares one address and this bucket would lock out every new user.
                 self.keys[f"loginfail:ip:{ip}"] = settings.LOGIN_FAILS_PER_IP

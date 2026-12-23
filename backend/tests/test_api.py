@@ -410,7 +410,7 @@ def test_password_spraying_capped_per_address_when_ip_is_trusted(settings, db):
     from rest_framework.test import APIClient
     settings.LOGIN_FAILS_PER_IP = 4
     settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}
-    c = APIClient(REMOTE_ADDR="10.8.0.1", HTTP_X_FORWARDED_FOR="203.0.113.7")
+    c = APIClient(REMOTE_ADDR="10.8.0.1", HTTP_X_FORWARDED_FOR="8.8.4.4")
     codes = [c.post("/api/v1/auth/login", {"username": f"user{i}", "password": "Spring2026!"}, format="json").status_code for i in range(5)]
     assert codes[:4] == [400] * 4 and codes[4] == 429
 
@@ -420,4 +420,13 @@ def test_no_cross_username_block_on_shared_proxy_address(settings, db):
     settings.LOGIN_FAILS_PER_IP = 4  # NUM_PROXIES is 0: the address is the shared proxy, so no per-address bucket
     c = APIClient(REMOTE_ADDR="10.8.0.2")
     codes = [c.post("/api/v1/auth/login", {"username": f"user{i}", "password": "x"}, format="json").status_code for i in range(6)]
+    assert 429 not in codes
+
+
+def test_cross_username_cap_skipped_for_private_gateway_address(settings, db):
+    from rest_framework.test import APIClient
+    settings.LOGIN_FAILS_PER_IP = 3
+    settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}
+    c = APIClient(REMOTE_ADDR="172.18.0.1")  # Docker gateway: stands for every local user
+    codes = [c.post("/api/v1/auth/login", {"username": f"s{i}", "password": "x"}, format="json").status_code for i in range(6)]
     assert 429 not in codes
