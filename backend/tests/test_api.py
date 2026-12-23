@@ -262,3 +262,31 @@ def test_source_preview_and_download_headers(up, client):
 def test_login_is_rate_limited(user):
     c = APIClient(); codes = [c.post("/api/v1/auth/login", {"username": "u1", "password": "x"}, format="json").status_code for _ in range(12)]
     assert 429 in codes
+
+
+# ---- security hardening
+def test_login_requires_csrf_token(user):
+    from rest_framework.test import APIClient
+    c = APIClient(enforce_csrf_checks=True)
+    r = c.post("/api/v1/auth/login", {"username": "demo", "password": "x"}, format="json")
+    assert r.status_code == 403
+
+
+def test_login_throttled_per_username():
+    from rest_framework.test import APIClient
+    codes = []
+    for i in range(8):
+        c = APIClient()  # different clients, same username
+        codes.append(c.post("/api/v1/auth/login", {"username": "victim", "password": f"bad{i}"}, format="json").status_code)
+    assert 429 in codes
+
+
+def test_seed_demo_is_opt_in(monkeypatch, db):
+    from django.contrib.auth import get_user_model
+    from django.core.management import call_command
+    monkeypatch.delenv("SEED_DEMO", raising=False)
+    call_command("seed_demo")
+    assert not get_user_model().objects.filter(username="demo").exists()
+    monkeypatch.setenv("SEED_DEMO", "1"); monkeypatch.setenv("DEMO_PASSWORD", "pw-for-test-only")
+    call_command("seed_demo")
+    assert get_user_model().objects.get(username="demo").check_password("pw-for-test-only")

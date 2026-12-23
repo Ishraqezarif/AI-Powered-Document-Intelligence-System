@@ -54,9 +54,9 @@ def pdf_page(doc, i: int) -> dict:
     method, conf, text = "native", None, native
     weak = len(native) < settings.NATIVE_TEXT_MIN_CHARS or _bad_text(native)
     if weak:
-        pix = page.get_pixmap(dpi=settings.OCR_DPI, alpha=False)
-        if pix.width * pix.height > settings.MAX_IMAGE_PIXELS:
+        if render_pixels(page.rect, settings.OCR_DPI) > settings.MAX_IMAGE_PIXELS:  # checked BEFORE allocating the bitmap
             raise Unreadable("Rendered page exceeds the image size limit.")
+        pix = page.get_pixmap(dpi=settings.OCR_DPI, alpha=False)
         img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         del pix
         text, conf, w = ocr_image(img)
@@ -86,7 +86,12 @@ def _ocr_uncovered_images(page):
             covered = sum((r & t).get_area() for t in text_rects)
             if covered > 0.3 * r.get_area():
                 continue  # native text already describes this region
-            pix = page.get_pixmap(dpi=max(settings.OCR_DPI, 300), clip=r, alpha=False)  # embedded images are often downscaled
+            dpi = max(settings.OCR_DPI, 300)  # embedded images are often downscaled
+            while dpi > 72 and render_pixels(r, dpi) > settings.MAX_IMAGE_PIXELS:
+                dpi = dpi // 2
+            if render_pixels(r, dpi) > settings.MAX_IMAGE_PIXELS:
+                continue
+            pix = page.get_pixmap(dpi=dpi, clip=r, alpha=False)
             t, c, _ = ocr_image(Image.frombytes("RGB", (pix.width, pix.height), pix.samples))
             if t.strip():
                 out.append(t)
@@ -97,6 +102,11 @@ def _ocr_uncovered_images(page):
     except Exception:
         return None
     return None
+
+
+def render_pixels(rect, dpi) -> int:
+    """Pixel count a render of `rect` (PDF points) at `dpi` would allocate."""
+    return int(rect.width / 72 * dpi) * int(rect.height / 72 * dpi)
 
 
 def image_frames(path):
@@ -117,6 +127,8 @@ def image_frames(path):
 
 def image_frame(img, i: int) -> dict:
     img.seek(i)
+    if img.width * img.height > settings.MAX_IMAGE_PIXELS:  # each TIFF frame can have its own size
+        raise Unreadable("Image frame dimensions exceed the safe limit.")
     frame = img.convert("RGB")
     text, conf, w = ocr_image(frame)
     return {"kind": "page", "index": i + 1, "text": text, "method": "ocr", "confidence": conf, "warnings": w}
@@ -129,6 +141,13 @@ def _col(n: int) -> str:
         n, r = divmod(n - 1, 26)
         s = chr(65 + r) + s
     return s
+
+
+def _check_budget(state, text):
+    """Per-workbook cap on cells and characters so a small file cannot expand into huge text."""
+    state["cells"] += 1; state["chars"] += len(text)
+    if state["cells"] > settings.MAX_WORKBOOK_CELLS or state["chars"] > settings.MAX_WORKBOOK_CHARS:
+        raise Unreadable("Workbook is too large to process safely (cell or text budget exceeded).")
 
 
 def _cellval(v):
@@ -149,6 +168,7 @@ def xlsx_sheets(path):
         wb = openpyxl.load_workbook(fh, read_only=True, data_only=True)
     except Exception as e:
         raise Unreadable(f"Workbook is corrupt or unreadable: {e}")
+    budget = {"cells": 0, "chars": 0}
     try:
         for idx, ws in enumerate(wb.worksheets, 1):
             rows, warnings, formula_missing = [], [], 0
@@ -162,6 +182,7 @@ def xlsx_sheets(path):
                     if c.value is None or getattr(c, "column", None) is None:
                         continue
                     vals[f"{_col(c.column)}{c.row}"] = _cellval(c.value)
+                    _check_budget(budget, str(vals[f"{_col(c.column)}{c.row}"]))
                 if vals:
                     rows.append({"row": r_i, "cells": vals})
             if truncated:

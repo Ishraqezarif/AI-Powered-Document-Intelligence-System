@@ -15,7 +15,8 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import ensure_csrf_cookie
 from pgvector.django import CosineDistance
 from rest_framework import status
-from rest_framework.decorators import api_view, authentication_classes, permission_classes, throttle_classes
+from rest_framework.decorators import api_view, authentication_classes, parser_classes, permission_classes, throttle_classes
+from rest_framework.parsers import JSONParser
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny
@@ -132,10 +133,30 @@ class LoginThrottle(SimpleRateThrottle):
         return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}
 
 
+class LoginUserThrottle(SimpleRateThrottle):
+    """Limits guesses per username regardless of source IP (the proxy hides real client IPs)."""
+    scope = "login_user"
+
+    def get_cache_key(self, request, view):
+        name = str(request.data.get("username") or "").strip().lower()[:150] if hasattr(request.data, "get") else ""
+        return self.cache_format % {"scope": self.scope, "ident": name or "-"}
+
+
+def enforce_csrf(request):
+    """Login is anonymous, so DRF would skip CSRF; check it explicitly."""
+    from django.middleware.csrf import CsrfViewMiddleware
+    reason = CsrfViewMiddleware(lambda r: None).process_view(request._request, None, (), {})
+    if reason is not None:
+        from rest_framework.exceptions import PermissionDenied
+        raise PermissionDenied("CSRF check failed.")
+
+
 @api_view(["POST"])
+@parser_classes([JSONParser])
 @permission_classes([AllowAny])
-@throttle_classes([LoginThrottle])
+@throttle_classes([LoginThrottle, LoginUserThrottle])
 def login_view(request):
+    enforce_csrf(request)
     user = authenticate(request, username=request.data.get("username"), password=request.data.get("password"))
     if not user:
         raise ValidationError({"detail": "Invalid username or password."})
@@ -309,7 +330,11 @@ class DocSourceView(APIView):
                 try:
                     if not 1 <= n <= doc.page_count:
                         raise NotFound("Page out of range.")
-                    pix = doc[n - 1].get_pixmap(dpi=100, alpha=False)
+                    pg = doc[n - 1]
+                    dpi = 100
+                    while dpi > 20 and int(pg.rect.width / 72 * dpi) * int(pg.rect.height / 72 * dpi) > settings.MAX_IMAGE_PIXELS // 4:
+                        dpi = dpi // 2  # huge page sizes get a smaller preview instead of a huge bitmap
+                    pix = pg.get_pixmap(dpi=dpi, alpha=False)
                     data = pix.tobytes("png")
                 finally:
                     doc.close()
@@ -319,6 +344,8 @@ class DocSourceView(APIView):
                     im.seek(n - 1)
                 except (EOFError, ValueError):
                     raise NotFound("Page out of range.")
+                if im.width * im.height > settings.MAX_IMAGE_PIXELS:
+                    raise ValidationError({"page": "Image is too large to preview."})
                 im.thumbnail((1400, 1400))
                 buf = io.BytesIO(); im.convert("RGB").save(buf, "PNG"); data = buf.getvalue()
             else:

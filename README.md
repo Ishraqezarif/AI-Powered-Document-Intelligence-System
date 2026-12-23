@@ -20,7 +20,7 @@ docker compose up -d --build
 ```
 First start downloads images and the embedding model (a few minutes). Open http://localhost:3000. API docs: http://localhost:8000/api/v1/docs/.
 
-Demo accounts (seeded, local use only): `demo` / `demo12345` and `other` / `other12345` (used to check that users cannot see each other's data). Change or remove them before exposing the system anywhere.
+Demo accounts are opt-in: with `SEED_DEMO=1` in `.env` the backend creates `demo` and `other` (the second checks that users cannot see each other's data) using `DEMO_PASSWORD` / `OTHER_PASSWORD`, or random passwords printed in `docker compose logs backend`. The examples below assume `demo` / `demo12345`, which is what the test suite uses locally. Never enable this on a public deployment; use `createsuperuser` instead.
 
 Stop: `docker compose down` (add `-v` to delete the database and stored files).
 
@@ -53,7 +53,7 @@ curl -s -b jar -H "X-CSRFToken: $T" -H "Content-Type: application/json" \
 
 ## Tests and evaluation
 ```bash
-# backend (83 tests; needs the stack's db/redis not to be running a heavy job)
+# backend (86 tests; needs the stack's db/redis not to be running a heavy job)
 docker compose run --rm -T -v "${PWD}/backend:/app" -v "${PWD}/fixtures:/fixtures" -e FIXTURES_DIR=/fixtures backend python -m pytest -v
 # browser end-to-end (stack up on :3000; records video)
 cd frontend && npm ci && npx playwright install chromium && npx playwright test

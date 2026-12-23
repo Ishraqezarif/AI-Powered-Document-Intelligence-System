@@ -55,7 +55,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 25,
     "EXCEPTION_HANDLER": "core.errors.handler",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.UserRateThrottle", "rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": "30/min", "login": "10/min", "upload": E("THROTTLE_UPLOAD", "60/min")},
+    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": "30/min", "login": "10/min", "login_user": "5/min", "upload": E("THROTTLE_UPLOAD", "60/min")},
 }
 SPECTACULAR_SETTINGS = {"TITLE": "Document Intelligence API", "VERSION": "1.0.0", "SERVE_INCLUDE_SCHEMA": False}
 
@@ -72,11 +72,15 @@ CELERY_BROKER_TRANSPORT_OPTIONS = {"visibility_timeout": 3600 * 6}
 # App config
 STORAGE_ROOT = Path(E("STORAGE_ROOT", str(BASE_DIR / "storage")))
 REDIS_URL = E("REDIS_URL", "redis://localhost:6379/0")
+# Shared cache so throttle counters are enforced across all gunicorn workers.
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL.rsplit("/", 1)[0] + "/1"}}
 MAX_UPLOAD_BYTES = int(E("MAX_UPLOAD_MB", "200")) * 1024 * 1024
 MAX_BATCH_FILES = int(E("MAX_BATCH_FILES", "50"))
 MAX_PDF_PAGES = int(E("MAX_PDF_PAGES", "1500"))
 MAX_IMAGE_PIXELS = int(E("MAX_IMAGE_PIXELS", "60000000"))
 MAX_SHEET_ROWS = int(E("MAX_SHEET_ROWS", "200000"))
+MAX_WORKBOOK_CELLS = int(E("MAX_WORKBOOK_CELLS", "5000000"))
+MAX_WORKBOOK_CHARS = int(E("MAX_WORKBOOK_CHARS", "100000000"))
 MAX_ZIP_RATIO = int(E("MAX_ZIP_RATIO", "200"))
 MAX_UNCOMPRESSED_MB = int(E("MAX_UNCOMPRESSED_MB", "500"))
 OCR_DPI = int(E("OCR_DPI", "200"))

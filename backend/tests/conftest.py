@@ -16,6 +16,9 @@ def _settings(settings, tmp_path):
     settings.CELERY_TASK_EAGER_PROPAGATES = False
     settings.EMBEDDINGS_ENABLED = False  # embeddings have their own live test; keep unit tests fast
     settings.LLM_MAX_RPM = 0
+    settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+    from django.core.cache import cache
+    cache.clear()  # throttle counters must not leak between tests
     settings.LLM_API_KEY = settings.LLM_BASE_URL = settings.LLM_MODEL = ""  # tests must never reach a live provider
     return settings
 
