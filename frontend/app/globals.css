@@ -20,15 +20,17 @@ main { max-width:1280px; margin:0 auto; padding:28px 24px 64px; }
 
 /* ---- top bar */
 header.nav { display:flex; gap:6px; align-items:center; padding:0 24px; height:60px; background:rgba(255,255,255,.86); backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
-header.nav .brand { display:flex; align-items:center; gap:10px; font:700 19px var(--font-display); letter-spacing:-.02em; color:var(--ink); text-decoration:none; margin-right:20px; }
-header.nav a.navlink { position:relative; text-decoration:none; font-weight:550; color:var(--muted); padding:6px 10px; border-radius:8px; transition:color .15s; isolation:isolate; }
+header.nav .brand { display:flex; align-items:center; gap:10px; font:700 19px var(--font-display); letter-spacing:-.02em; color:var(--ink); text-decoration:none; margin-right:22px; }
+.mainnav { position:relative; display:flex; gap:2px; padding:4px; background:#e9ece5; border-radius:999px; }
+.mainnav .pill { position:absolute; top:4px; bottom:4px; left:0; border-radius:999px; background:#fff; box-shadow:0 1px 2px rgba(14,26,43,.12), 0 4px 10px -4px rgba(34,54,211,.35); pointer-events:none; }
+.mainnav .pill.glide { transition:transform .42s cubic-bezier(.34,1.35,.5,1), width .42s cubic-bezier(.34,1.35,.5,1), opacity .2s; }
+header.nav a.navlink { position:relative; z-index:1; text-decoration:none; font-weight:550; color:var(--muted); padding:6px 15px; border-radius:999px; transition:color .2s, transform .12s; }
 header.nav a.navlink:hover { color:var(--ink); }
-header.nav a.navlink[aria-current="page"] { color:var(--ink); }
-header.nav a.navlink[aria-current="page"]::before { content:""; position:absolute; left:6px; right:6px; bottom:5px; height:10px; background:var(--hl); border-radius:3px; z-index:-1; transform-origin:left center; animation:mark-in .42s cubic-bezier(.2,.7,.2,1) both; }
+header.nav a.navlink:active { transform:scale(.95); }
+header.nav a.navlink[aria-current="page"] { color:var(--brand); }
 header.nav .sp { flex:1; }
 .userchip { display:flex; align-items:center; gap:9px; margin-right:6px; color:var(--ink); font-weight:550; }
 .avatar { width:30px; height:30px; border-radius:50%; background:var(--brand); color:#fff; display:grid; place-items:center; font:700 13px var(--font-display); }
-@keyframes mark-in { from { transform:scaleX(0); } to { transform:scaleX(1); } }
 
 /* ---- surfaces */
 .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:18px; box-shadow:var(--shadow); }

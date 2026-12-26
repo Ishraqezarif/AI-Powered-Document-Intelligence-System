@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api, J } from "@/lib/api";
 import Logo from "./Logo";
 
@@ -12,6 +12,23 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname(); const router = useRouter();
   const [me, setMe] = useState<J>(undefined);
   const onAuthPage = AUTH_PATHS.includes(path);
+  const nav = useRef<HTMLElement>(null);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  const [glide, setGlide] = useState(false);
+  const authed = !!me?.authenticated;
+  // one pill that glides to the active link (measured, so it follows font loading and resizes)
+  useLayoutEffect(() => {
+    if (!authed) return;
+    const place = () => {
+      const a = nav.current?.querySelector<HTMLElement>('a[aria-current="page"]');
+      setPill(a ? { left: a.offsetLeft, width: a.offsetWidth } : null);
+    };
+    place();
+    const t = requestAnimationFrame(() => setGlide(true)); // no animation on the very first placement
+    window.addEventListener("resize", place);
+    document.fonts?.ready.then(place);
+    return () => { cancelAnimationFrame(t); window.removeEventListener("resize", place); };
+  }, [path, authed]);
   useEffect(() => {
     api("/auth/me").then((m) => {
       setMe(m);
@@ -25,7 +42,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     <>
       <header className="nav">
         <Link href="/" className="brand"><Logo size={28} /> DocIntel</Link>
-        <nav aria-label="Main" style={{ display: "contents" }}>
+        <nav aria-label="Main" className="mainnav" ref={nav}>
+          <span className={`pill ${glide ? "glide" : ""}`} aria-hidden="true" style={pill ? { transform: `translateX(${pill.left}px)`, width: pill.width, opacity: 1 } : { opacity: 0 }} />
           {LINKS.map(([h, t]) => <Link key={h} href={h} className="navlink" aria-current={(h === "/" ? path === "/" : path.startsWith(h)) ? "page" : undefined}>{t}</Link>)}
         </nav>
         <span className="sp" />
