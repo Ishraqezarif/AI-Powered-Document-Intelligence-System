@@ -1,4 +1,4 @@
-# Coverage tracker
+﻿# Coverage tracker
 
 Single progress tracker. Status: `todo` | `in-progress` | `implemented` | `verified` (only after observing the result) | `blocked`.
 Last updated: 2026-12-23 (benchmark, evaluation and docs done). Schedule: 2 days from 2026-12-22 (user-set; overrides the same-day plan).
@@ -81,6 +81,8 @@ Security hardening (2 rounds, from automated review): opt-in demo users with leg
 Render deploy TODO: after the first deploy, send requests with a spoofed X-Forwarded-For to the live site, observe which header value reaches the edge, and add a Render mode to frontend/edge.mjs so the per-address login limits use the real client IP (until then all Render visitors share the private-address bucket).
 
 Deployment status: the frontend is deployed on Vercel (project `docintel-web`, root `frontend`) with `BACKEND_URL=https://placeholder.invalid`, so the pages load (/login 200) but API calls return 502. Backend host chosen: Oracle Cloud Always Free VM running `docker compose up` (not yet created). Once it exists: set `BACKEND_URL` in Vercel (production) to the VM's public https URL, set `CSRF_TRUSTED_ORIGINS` and `COOKIE_SECURE=1` on the backend, redeploy. Vercel does not run `frontend/edge.mjs`, so check which forwarded header reaches the backend before relying on per-address login limits. `render.yaml` stays as an alternative (paid).
+
+Temporary public access: a Cloudflare quick tunnel (random *.trycloudflare.com address, changes on each start) can expose the local stack on http://localhost:3000. It needs CSRF_TRUSTED_ORIGINS=https://*.trycloudflare.com, COOKIE_SECURE=1 and non-default DEMO_PASSWORD/OTHER_PASSWORD in .env (local only, git-ignored). Verified: page loads, old demo password rejected, new password logs in through the tunnel. The tunnel only works while this PC and Docker are running.
 
 Remaining:
 1. Not verified: ambiguous-pairing screen in browser; reindex-after-correction visible in semantic search; continuation-page invoice with live LLM; clean setup from a fresh clone; mermaid rendering.
