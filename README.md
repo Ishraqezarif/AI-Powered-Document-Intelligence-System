@@ -28,7 +28,9 @@ Stop: `docker compose down` (add `-v` to delete the database and stored files).
 Document text is sent to the configured LLM endpoint. Free-tier Gemini may use prompts to improve its products, so use **synthetic or non-sensitive** documents with the default setup. OCR and embeddings run locally. The API key stays on the server (`.env`, git-ignored).
 
 ## Try it
-Sample files are in `fixtures/files/` (synthetic):
+Three ready-to-upload demo invoices are in `fixtures/samples/` (synthetic): a clean invoice, one with a deliberately wrong total, and a spreadsheet copy of the first with a different total (for Compare).
+
+More sample files are in `fixtures/files/` (synthetic):
 - `acme_inv0042_a.pdf` vs `acme_inv0042_b.pdf`: identical, comparison matches.
 - `acme_inv0042_a.pdf` vs `acme_inv0042_excel_mismatch.xlsx`: total 110.00 vs 115.00, a 5.00 difference with both source locations.
 - `acme_inv0042_scan_poor.jpg` (OCR), `multi_invoice.pdf` (3 invoices), `bad_total.pdf` (arithmetic error), `missing_tax.pdf` (tax not assumed 0), `sheet_multi.xlsx` / `invoices_semicolon.csv`, and invalid files `corrupt.pdf`, `fake_image.png`, `wrong_ext.pdf`.
