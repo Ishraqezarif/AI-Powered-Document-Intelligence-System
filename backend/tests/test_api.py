@@ -436,3 +436,45 @@ def test_unparseable_address_is_not_treated_as_shared():
     from core.views import _is_shared_address
     assert _is_shared_address("172.18.0.1") and _is_shared_address("127.0.0.1")
     assert not _is_shared_address("8.8.8.8") and not _is_shared_address("not-an-ip")
+
+
+# ---- sign up
+def _reg(c, name="newuser", pw="a-long-passphrase-9"):
+    return c.post("/api/v1/auth/register", {"username": name, "password": pw}, format="json")
+
+
+def test_signup_creates_account_and_signs_in(db):
+    c = APIClient()
+    r = _reg(c)
+    assert r.status_code == 201 and r.json()["username"] == "newuser"
+    assert c.get("/api/v1/auth/me").json()["username"] == "newuser"
+    assert c.get("/api/v1/documents").status_code == 200  # authenticated session
+
+
+def test_signup_rejects_taken_reserved_and_weak(user):
+    from django.contrib.auth import get_user_model
+    get_user_model().objects.create_user("Taken_Name", password="pw12345678")
+    c = APIClient()
+    assert "taken" in str(_reg(c, "taken_name").json())    # case-insensitive duplicate
+    assert _reg(c, "Admin").status_code == 400              # reserved
+    assert _reg(c, "ab").status_code == 400                 # too short
+    assert _reg(c, "bad name!").status_code == 400          # characters
+    assert _reg(c, "fresh1", "short").status_code == 400    # too short password
+    assert _reg(c, "fresh2", "1234567890").status_code == 400  # numeric / common
+    assert _reg(c, "samplename1", "samplename1x").status_code == 400  # similar to username
+
+
+def test_signup_requires_csrf_and_can_be_disabled(db, settings):
+    c = APIClient(enforce_csrf_checks=True)
+    assert _reg(c).status_code == 403
+    settings.SIGNUP_ENABLED = False
+    assert _reg(APIClient()).status_code == 404
+    assert APIClient().get("/api/v1/auth/me").json()["signup_enabled"] is False
+
+
+def test_signup_is_rate_limited(db, settings):
+    settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "DEFAULT_THROTTLE_RATES": {**settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"], "signup": "3/hour"}}
+    from core.views import SignupThrottle
+    SignupThrottle.THROTTLE_RATES = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
+    codes = [_reg(APIClient(), f"person{i}").status_code for i in range(5)]
+    assert codes[:3] == [201, 201, 201] and 429 in codes[3:]

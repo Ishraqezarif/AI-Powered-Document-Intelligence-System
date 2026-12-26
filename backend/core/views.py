@@ -244,6 +244,62 @@ def login_view(request):
     return limiter.success(Response({"username": user.username, "csrf": get_token(request)}))
 
 
+class SignupThrottle(SimpleRateThrottle):
+    """Per-address cap on account creation (THROTTLE_SIGNUP, default 10/hour). Behind the bundled proxy visitors share
+    one address, so this is also an overall cap on new accounts."""
+    scope = "signup"
+
+    def get_cache_key(self, request, view):
+        return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}
+
+
+RESERVED_USERNAMES = {"admin", "administrator", "root", "system", "support", "staff", "demo", "other", "api", "null"}
+
+
+@api_view(["POST"])
+@parser_classes([JSONParser])
+@permission_classes([AllowAny])
+@throttle_classes([SignupThrottle])
+def register_view(request):
+    """Self-service account creation. CSRF-protected, rate-limited, password checked by Django's validators."""
+    import re
+    from django.contrib.auth import get_user_model
+    from django.contrib.auth.password_validation import validate_password
+    from django.core.exceptions import ValidationError as DjangoValidationError
+    from django.db import IntegrityError
+    if not settings.SIGNUP_ENABLED:
+        raise NotFound("Sign up is turned off on this server.")
+    enforce_csrf(request)
+    username = str(request.data.get("username") or "").strip()
+    password = request.data.get("password")
+    errors = {}
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{3,30}", username):
+        errors["username"] = ["Use 3-30 letters, numbers, dots, dashes or underscores."]
+    elif username.lower() in RESERVED_USERNAMES:
+        errors["username"] = ["That username is reserved. Choose another."]
+    User = get_user_model()
+    if "username" not in errors and User.objects.filter(username__iexact=username).exists():
+        errors["username"] = ["That username is taken."]
+    if not isinstance(password, str) or not password:
+        errors["password"] = ["Enter a password."]
+    else:
+        try:
+            validate_password(password, user=User(username=username))
+        except DjangoValidationError as e:
+            errors["password"] = list(e.messages)
+    if errors:
+        raise ValidationError(errors)
+    try:
+        with transaction.atomic():
+            User.objects.create_user(username=username, password=password)
+    except IntegrityError:
+        raise ValidationError({"username": ["That username is taken."]})
+    user = authenticate(request, username=username, password=password)
+    login(request, user)
+    response = Response({"username": user.username, "csrf": get_token(request)}, status=status.HTTP_201_CREATED)
+    return LoginFailureLimiter(request).success(response)
+
+
 @api_view(["POST"])
 def logout_view(request):
     logout(request)
@@ -258,7 +314,7 @@ def me_view(request):
     user = get_user(request)
     get_token(request)  # sets the csrf cookie
     if not user.is_authenticated:
-        return Response({"authenticated": False}, status=200)
+        return Response({"authenticated": False, "signup_enabled": settings.SIGNUP_ENABLED}, status=200)
     return Response({"authenticated": True, "username": user.username, "csrf": get_token(request)})
 
 

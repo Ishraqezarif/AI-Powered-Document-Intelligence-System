@@ -55,11 +55,14 @@ export default function Home() {
     <>
       <h1>Upload documents</h1>
       {err && <div className="alert err" role="alert">{err}</div>}
-      <div className={`drop card ${over ? "over" : ""}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
+      <div className={`drop card ${over ? "over" : ""} ${uploading ? "uploading" : ""}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); upload(e.dataTransfer.files); }}>
-        <p><strong>Drag and drop files here</strong> (PDF, JPG, PNG, TIFF, XLSX, XLS, CSV)</p>
+        <svg className="dz-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M12 6h14l8 8v24H12z" fill="#fff" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><path d="M26 6v8h8" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><rect x="8" y="24" width="28" height="4" rx="2" fill="#f4dd4f" /></svg>
+        <p><strong>Drag and drop files here</strong></p>
+        <p className="muted">PDF, JPG, PNG, TIFF, XLSX, XLS or CSV</p>
         <label className="sr" htmlFor="file">Choose files</label>
-        <input id="file" ref={input} type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.xlsx,.xls,.csv" onChange={(e) => e.target.files && upload(e.target.files)} disabled={uploading} />
+        <input id="file" className="sr" ref={input} type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.xlsx,.xls,.csv" onChange={(e) => e.target.files && upload(e.target.files)} disabled={uploading} />
+        <div className="btn-row"><button type="button" className="secondary" onClick={() => input.current?.click()} disabled={uploading}>Browse files</button></div>
         {uploading && <p role="status">Uploading…</p>}
       </div>
 

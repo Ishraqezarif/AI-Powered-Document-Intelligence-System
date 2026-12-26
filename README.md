@@ -67,7 +67,7 @@ docker compose run --rm --no-deps -v "${PWD}:/w" -w /w backend python AI/evaluat
 Backend tests never contact the LLM provider (the key is blanked in `conftest.py`); extraction tests use a clearly labelled fixture mode. Saved outputs: `docs/test-results/`.
 
 ## Configuration
-All settings are in `.env.example` with comments: LLM endpoint/model/`LLM_MAX_RPM`, embedding model, limits (`MAX_UPLOAD_MB`, `MAX_PDF_PAGES`, `MAX_IMAGE_PIXELS`), `WORKER_CONCURRENCY`, `OCR_DPI`, `OCR_LANG` (default `eng+ben`), `AMOUNT_TOLERANCE`. `EXTRACTION_MODE` (`llm` default; `skip` is only for benchmarks and is reported in warnings).
+All settings are in `.env.example` with comments: LLM endpoint/model/`LLM_MAX_RPM`, embedding model, limits (`MAX_UPLOAD_MB`, `MAX_PDF_PAGES`, `MAX_IMAGE_PIXELS`), `WORKER_CONCURRENCY`, `SIGNUP_ENABLED`, `THROTTLE_SIGNUP`, `OCR_DPI`, `OCR_LANG` (default `eng+ben`), `AMOUNT_TOLERANCE`. `EXTRACTION_MODE` (`llm` default; `skip` is only for benchmarks and is reported in warnings).
 
 ## Troubleshooting
 - **Documents stay `queued`**: the worker is not running or cannot reach Redis. `docker compose logs worker`.

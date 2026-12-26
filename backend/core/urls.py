@@ -4,7 +4,7 @@ from . import views as v
 
 urlpatterns = [
     path("health", v.health), path("ready", v.ready),
-    path("auth/login", v.login_view), path("auth/logout", v.logout_view), path("auth/me", v.me_view),
+    path("auth/login", v.login_view), path("auth/register", v.register_view), path("auth/logout", v.logout_view), path("auth/me", v.me_view),
     path("documents", v.DocumentsView.as_view()),
     path("batches/<uuid:pk>", v.BatchView.as_view()),
     path("documents/<uuid:pk>/status", v.DocStatusView.as_view()),

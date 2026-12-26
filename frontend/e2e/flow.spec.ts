@@ -28,7 +28,7 @@ test.describe.serial("document intelligence workflow", () => {
   });
 
   test("upload a mixed batch: per-file results and progress", async () => {
-    await login(page, "demo", "demo12345");
+    await login(page, "demo", process.env.DEMO_PASSWORD || "demo12345");
     await page.locator("#file").setInputFiles(FILES);
     await expect(page.getByText("Last upload: 3 accepted, 1 rejected")).toBeVisible();
     await expect(page.locator(".card", { hasText: "Last upload" }).getByRole("row", { name: /fake_image\.png/ })).toContainText(/unsupported|unrecognized/i);
@@ -129,9 +129,32 @@ test.describe.serial("document intelligence workflow", () => {
 
   test("another user cannot see or open the first user's documents", async () => {
     await page.getByRole("button", { name: "Sign out" }).click();
-    await login(page, "other", "other12345");
+    await login(page, "other", process.env.OTHER_PASSWORD || "other12345");
     await expect(page.getByText("No documents match. Upload files above.")).toBeVisible();
     await page.goto(new URL(pdfUrl).pathname);
     await expect(page.locator(".alert.err")).toContainText(/not found/i);
+  });
+});
+
+test.describe("sign up", () => {
+  test("a new user can create an account, is signed in, and bad input is explained", async ({ page }) => {
+    const name = `e2e_${Date.now() % 1_000_000_000}`;
+    await page.goto("/signup");
+    await page.getByLabel("Username").fill(name);
+    await page.getByLabel("Password", { exact: true }).fill("short");
+    await page.getByLabel("Confirm password").fill("short");
+    await page.getByRole("button", { name: "Create account" }).click();
+    await expect(page.locator(".field-err")).toContainText(/too short|at least 10/i);
+    await page.getByLabel("Password", { exact: true }).fill("e2e-passphrase-2026");
+    await page.getByLabel("Confirm password").fill("e2e-passphrase-2026");
+    await page.getByRole("button", { name: "Create account" }).click();
+    await expect(page.getByRole("heading", { name: "Upload documents" })).toBeVisible();
+    await expect(page.getByText(name)).toBeVisible();
+    await page.getByRole("button", { name: "Sign out" }).click();
+    await expect(page).toHaveURL(/\/login/);
+    await page.getByLabel("Username").fill(name);
+    await page.getByLabel("Password").fill("e2e-passphrase-2026");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByRole("heading", { name: "Upload documents" })).toBeVisible();
   });
 });
