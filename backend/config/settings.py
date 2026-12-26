@@ -23,7 +23,12 @@ MIDDLEWARE = [
 ]
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
-TEMPLATES = []
+TEMPLATES = [{
+    "BACKEND": "django.template.backends.django.DjangoTemplates",
+    "DIRS": [],
+    "APP_DIRS": True,
+    "OPTIONS": {"context_processors": []},
+}]
 
 _u = urlparse(E("DATABASE_URL", "postgres://docintel:change-me@localhost:5432/docintel"))
 DATABASES = {"default": {
