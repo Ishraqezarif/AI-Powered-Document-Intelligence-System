@@ -2,7 +2,7 @@
 
 Upload invoices (PDF, scans, spreadsheets), extract structured fields with evidence, validate them, compare two documents, and search. Next.js UI, Django REST API, Celery worker, PostgreSQL + pgvector.
 
-Progress and verification status per requirement: [docs/coverage.md](docs/coverage.md). Design: [docs/architecture.md](docs/architecture.md). AI use and prompts: [AI/ai-disclosure.md](AI/ai-disclosure.md). Evaluation: [AI/evaluation/README.md](AI/evaluation/README.md). Scale test: [docs/benchmarks/README.md](docs/benchmarks/README.md).
+How to use it: [docs/user-manual.md](docs/user-manual.md). Technology behind every feature: [docs/tech-stack.md](docs/tech-stack.md). Progress and verification status per requirement: [docs/coverage.md](docs/coverage.md). Design: [docs/architecture.md](docs/architecture.md). AI use and prompts: [AI/ai-disclosure.md](AI/ai-disclosure.md). Evaluation: [AI/evaluation/README.md](AI/evaluation/README.md). Scale test: [docs/benchmarks/README.md](docs/benchmarks/README.md).
 
 ## Prerequisites
 - Docker Desktop (Compose v2), about 6 GB free RAM for the stack, 4 GB disk for images.
