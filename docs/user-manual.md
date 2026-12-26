@@ -1,6 +1,6 @@
-# DocIntel user manual
+# Document Intelligence System user manual
 
-DocIntel reads invoices for you. You upload a PDF, a scan, a photo or a spreadsheet. The system pulls out the invoice number, date, supplier, customer, amounts and line items, checks that the numbers add up, and shows you where each value came from on the page. You review anything that looks wrong, fix it, and can then search your documents or compare two sources.
+The Document Intelligence System reads invoices for you. You upload a PDF, a scan, a photo or a spreadsheet. The system pulls out the invoice number, date, supplier, customer, amounts and line items, checks that the numbers add up, and shows you where each value came from on the page. You review anything that looks wrong, fix it, and can then search your documents or compare two sources.
 
 Technology behind each feature: [tech-stack.md](tech-stack.md). Design and data model: [architecture.md](architecture.md).
 

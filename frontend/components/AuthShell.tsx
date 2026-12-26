@@ -6,7 +6,7 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="auth">
       <aside className="auth-art">
-        <div className="brand"><Logo size={34} /> DocIntel</div>
+        <div className="brand"><Logo size={34} /> Document Intelligence System</div>
         <div>
           <h2>Invoices read, checked and traceable.</h2>
           <p className="lede">Upload PDFs, scans and spreadsheets. Every value points back to the page it came from, and totals that don&apos;t add up are flagged for review.</p>

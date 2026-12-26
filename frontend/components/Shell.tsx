@@ -41,7 +41,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <header className="nav">
-        <Link href="/" className="brand"><Logo size={28} /> DocIntel</Link>
+        <Link href="/" className="brand" aria-label="Document Intelligence System, home"><Logo size={28} /> <span className="brand-name">Document Intelligence System</span></Link>
         <nav aria-label="Main" className="mainnav" ref={nav}>
           <span className={`pill ${glide ? "glide" : ""}`} aria-hidden="true" style={pill ? { transform: `translateX(${pill.left}px)`, width: pill.width, opacity: 1 } : { opacity: 0 }} />
           {LINKS.map(([h, t]) => <Link key={h} href={h} className="navlink" aria-current={(h === "/" ? path === "/" : path.startsWith(h)) ? "page" : undefined}>{t}</Link>)}

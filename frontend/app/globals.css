@@ -20,6 +20,8 @@ main { max-width:1280px; margin:0 auto; padding:28px 24px 64px; }
 
 /* ---- top bar */
 header.nav { display:flex; gap:6px; align-items:center; padding:0 24px; height:60px; background:rgba(255,255,255,.86); backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+header.nav .brand-name { white-space:nowrap; font-size:16px; }
+@media (max-width:1100px) { header.nav .brand-name { display:none; } }
 header.nav .brand { display:flex; align-items:center; gap:10px; font:700 19px var(--font-display); letter-spacing:-.02em; color:var(--ink); text-decoration:none; margin-right:22px; }
 .mainnav { position:relative; display:flex; gap:2px; padding:4px; background:#e9ece5; border-radius:999px; }
 .mainnav .pill { position:absolute; top:4px; bottom:4px; left:0; border-radius:999px; background:#fff; box-shadow:0 1px 2px rgba(14,26,43,.12), 0 4px 10px -4px rgba(34,54,211,.35); pointer-events:none; }
