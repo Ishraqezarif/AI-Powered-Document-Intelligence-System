@@ -280,8 +280,8 @@ def register_view(request):
     username = str(request.data.get("username") or "").strip()
     password = request.data.get("password")
     errors = {}
-    if not re.fullmatch(r"[A-Za-z0-9_.-]{3,30}", username):
-        errors["username"] = ["Use 3-30 letters, numbers, dots, dashes or underscores."]
+    if not re.fullmatch(r"[A-Za-z0-9_.@+-]{3,64}", username):
+        errors["username"] = ["Use 3-64 characters: letters, numbers and . _ - @ + (an email address works)."]
     elif username.lower() in RESERVED_USERNAMES:
         errors["username"] = ["That username is reserved. Choose another."]
     User = get_user_model()

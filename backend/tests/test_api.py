@@ -451,6 +451,11 @@ def test_signup_creates_account_and_signs_in(db):
     assert c.get("/api/v1/documents").status_code == 200  # authenticated session
 
 
+def test_signup_accepts_an_email_address_as_username(db):
+    r = _reg(APIClient(), "someone.new+docs@example.com")
+    assert r.status_code == 201 and r.json()["username"] == "someone.new+docs@example.com"
+
+
 def test_signup_rejects_taken_reserved_and_weak(user):
     from django.contrib.auth import get_user_model
     get_user_model().objects.create_user("Taken_Name", password="pw12345678")

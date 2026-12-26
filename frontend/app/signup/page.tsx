@@ -44,8 +44,8 @@ export default function Signup() {
           <form onSubmit={submit} aria-labelledby="t" noValidate>
             {top && <div className="alert err" role="alert">{top}</div>}
             <div>
-              <label>Username<input value={u} onChange={(e) => setU(e.target.value)} autoComplete="username" required autoFocus maxLength={30} aria-invalid={!!errs.username} /></label>
-              {errs.username ? <div className="field-err" role="alert">{errs.username}</div> : <div className="muted" style={{ fontSize: 12.5, marginTop: 4 }}>3-30 letters, numbers, dots, dashes or underscores.</div>}
+              <label>Username<input value={u} onChange={(e) => setU(e.target.value)} autoComplete="username" required autoFocus maxLength={64} aria-invalid={!!errs.username} /></label>
+              {errs.username ? <div className="field-err" role="alert">{errs.username}</div> : <div className="muted" style={{ fontSize: 12.5, marginTop: 4 }}>3-64 characters. Letters, numbers and . _ - @ + (an email address works).</div>}
             </div>
             <div>
               <div className="pw">
@@ -58,7 +58,7 @@ export default function Signup() {
             </div>
             <div>
               <label>Confirm password<input type={show ? "text" : "password"} value={p2} onChange={(e) => setP2(e.target.value)} autoComplete="new-password" required aria-invalid={!!errs.confirm} /></label>
-              {errs.confirm && <div className="field-err" role="alert">{errs.confirm}</div>}
+              {(errs.confirm || (p2 && p !== p2)) && <div className="field-err" role="alert">{errs.confirm || "The passwords don't match."}</div>}
             </div>
             <button className="primary" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
           </form>
