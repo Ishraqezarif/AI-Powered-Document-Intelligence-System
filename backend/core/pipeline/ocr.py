@@ -65,7 +65,11 @@ def ocr_image(img: Image.Image):
             warnings.append(f"rotated_{rot}")
     except Exception:  # OSD fails on sparse pages; not fatal
         pass
-    data = pytesseract.image_to_data(prepped, config="--psm 6", timeout=settings.OCR_TIMEOUT, output_type=pytesseract.Output.DICT)
+    try:
+        data = pytesseract.image_to_data(prepped, lang=settings.OCR_LANG, config="--psm 6", timeout=settings.OCR_TIMEOUT, output_type=pytesseract.Output.DICT)
+    except pytesseract.TesseractError:  # a configured language pack is missing: fall back to English
+        warnings.append("ocr_language_fallback")
+        data = pytesseract.image_to_data(prepped, lang="eng", config="--psm 6", timeout=settings.OCR_TIMEOUT, output_type=pytesseract.Output.DICT)
     lines, confs = {}, []
     for i, word in enumerate(data["text"]):
         word = word.strip()

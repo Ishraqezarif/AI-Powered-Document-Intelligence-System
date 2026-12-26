@@ -84,6 +84,8 @@ Deployment status: the frontend is deployed on Vercel (project `docintel-web`, r
 
 Temporary public access: a Cloudflare quick tunnel (random *.trycloudflare.com address, changes on each start) can expose the local stack on http://localhost:3000. It needs CSRF_TRUSTED_ORIGINS=https://*.trycloudflare.com, COOKIE_SECURE=1 and non-default DEMO_PASSWORD/OTHER_PASSWORD in .env (local only, git-ignored). Verified: page loads, old demo password rejected, new password logs in through the tunnel. The tunnel only works while this PC and Docker are running.
 
+Bangla text: the image now includes Tesseract Bengali data (`OCR_LANG=eng+ben`). PDF text layers whose Bangla glyphs have no Unicode mapping (shown as boxes, found on a real Bangladesh Railway ticket) are detected per line; the native line is kept and the broken characters removed, and an OCR re-read replaces the line only when every Latin word and number is unchanged. Verified on a synthetic page (no boxes, invoice number intact) and by 100 pytest. Not verified: the original ticket (the file was removed from storage before the fix; re-upload it to check), and the accuracy of Tesseract Bengali, which was weak on the synthetic sample. A vision-capable model reading the page image would be the stronger fix but changes the pipeline.
+
 Remaining:
 1. Not verified: ambiguous-pairing screen in browser; reindex-after-correction visible in semantic search; continuation-page invoice with live LLM; clean setup from a fresh clone; mermaid rendering.
 2. Narrated walkthrough recording (only the unnarrated Playwright video exists).

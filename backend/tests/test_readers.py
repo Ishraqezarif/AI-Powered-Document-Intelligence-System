@@ -131,3 +131,11 @@ def test_corrupt_workbooks(tmp_path):
     p = tmp_path / "bad.xls"; p.write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1garbage")
     with pytest.raises(readers.Unreadable):
         list(readers.xls_sheets(p))
+
+
+def test_damaged_text_layer_is_detected_and_cleaned():
+    from core.pipeline import readers
+    assert not readers._damaged_text("Total Fare BDT 640.00")
+    assert readers._damaged_text("Total \x00\x00 BDT 640.00")
+    assert readers._damaged_text("fare \ufffd\ufffd 600")
+    assert readers._latin_tokens("PNR Number (\u09aa\u09bf) 6B2F23632EE6A") == ["PNR", "Number", "6B2F23632EE6A"]

@@ -1,5 +1,6 @@
 """Per-format unit readers. Each yields dicts describing one unit (page/sheet), one at a time,
 so memory stays bounded. Callers checkpoint every yielded unit."""
+import unicodedata
 import csv
 import io
 import re
@@ -23,8 +24,14 @@ def _bad_text(t: str) -> bool:
     """Native text that is mostly replacement/control characters is a failed text layer."""
     if not t:
         return True
-    good = sum(1 for c in t if c.isalnum() or c.isspace() or c in ".,:;-/$%()#&@'\"")
+    good = sum(1 for c in t if unicodedata.category(c)[0] in "LMN" or c.isspace() or c in ".,:;-/$%()#&@'\"")
     return good / max(1, len(t)) < 0.7
+
+
+def _damaged_text(t: str) -> bool:
+    """A text layer that is mostly fine but contains unmapped glyphs (replacement, private-use, unassigned or control
+    characters), typical of non-Latin scripts in PDFs without a proper Unicode map. Such a page is read with OCR."""
+    return sum(1 for c in t if _is_broken_char(c)) >= 2
 
 
 def pdf_open(path):
@@ -52,6 +59,7 @@ def pdf_page(doc, i: int) -> dict:
     warnings = []
     native = page.get_text("text").strip()
     method, conf, text = "native", None, native
+    damaged = _damaged_text(native)
     weak = len(native) < settings.NATIVE_TEXT_MIN_CHARS or _bad_text(native)
     if weak:
         if render_pixels(page.rect, settings.OCR_DPI) > settings.MAX_IMAGE_PIXELS:  # checked BEFORE allocating the bitmap
@@ -65,6 +73,10 @@ def pdf_page(doc, i: int) -> dict:
         if native and not _bad_text(native):
             text = native + "\n" + text if text.strip() and native not in text else (text or native)
             method = "mixed"
+    elif damaged:
+        text, n = _reread_damaged_lines(page)
+        method = "mixed"
+        warnings.append(f"damaged_text_lines_reread_{n}")
     else:
         # Mixed page: OCR only image regions that contain no native text rectangles.
         extra = _ocr_uncovered_images(page)
@@ -73,6 +85,45 @@ def pdf_page(doc, i: int) -> dict:
             method, conf = "mixed", extra[1]
             warnings.append("ocr_added_image_regions")
     return {"kind": "page", "index": i + 1, "text": text, "method": method, "confidence": conf, "warnings": warnings}
+
+
+def _is_broken_char(c: str) -> bool:
+    cat = unicodedata.category(c)
+    return c == "\ufffd" or cat in ("Co", "Cn", "Cs") or (cat == "Cc" and c not in "\n\r\t\f")
+
+
+def _latin_tokens(t: str) -> list:
+    return re.findall(r"[A-Za-z0-9][A-Za-z0-9.,:/\-\u2010]*", t.replace("\u2010", "-"))
+
+
+def _reread_damaged_lines(page, max_lines=80):
+    """Keep the native text, but re-read (OCR, English + Bengali) only the lines that contain unmapped glyphs.
+    Native lines without damage keep their exact characters (IDs and amounts are more reliable than OCR)."""
+    out, reread = [], 0
+    for block in page.get_text("dict").get("blocks", []):
+        for line in block.get("lines", []):
+            txt = "".join(sp["text"] for sp in line["spans"]).strip()
+            if not txt:
+                continue
+            if any(_is_broken_char(c) for c in txt):
+                fixed = ""
+                if reread < max_lines:
+                    try:
+                        r = fitz.Rect(line["bbox"])
+                        r = fitz.Rect(r.x0 - 4, r.y0 - 3, r.x1 + 4, r.y1 + 3) & page.rect
+                        dpi = 300
+                        if not r.is_empty and render_pixels(r, dpi) <= settings.MAX_IMAGE_PIXELS:
+                            pix = page.get_pixmap(dpi=dpi, clip=r, alpha=False)
+                            fixed = " ".join(ocr_image(Image.frombytes("RGB", (pix.width, pix.height), pix.samples))[0].split())
+                    except Exception:
+                        fixed = ""
+                    reread += 1
+                stripped = "".join(c for c in txt if not _is_broken_char(c)).strip()
+                # accept the OCR line only if it keeps every Latin word/number of the native line unchanged
+                txt = fixed if fixed and _latin_tokens(fixed) == _latin_tokens(stripped) else stripped
+            if txt:
+                out.append(txt)
+    return "\n".join(out), reread
 
 
 def _ocr_uncovered_images(page):
