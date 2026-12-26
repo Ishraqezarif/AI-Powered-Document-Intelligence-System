@@ -75,10 +75,10 @@ def pdf_page(doc, i: int) -> dict:
             text = native + "\n" + text if text.strip() and native not in text else (text or native)
             method = "mixed"
     elif damaged:
-        text, n = _reread_damaged_lines(page)
+        text, n, spent, deadline = _reread_damaged_lines(page)
         method = "mixed"
         warnings.append(f"damaged_text_lines_reread_{n}")
-        extra = _ocr_uncovered_images(page)
+        extra = _ocr_uncovered_images(page, spent, deadline)
         if extra:
             text = text + "\n" + extra[0]
             conf = extra[1]
@@ -134,10 +134,14 @@ def _reread_damaged_lines(page, max_lines=40, max_seconds=60):
                 txt = fixed if fixed and _latin_tokens(fixed) == _latin_tokens(stripped) else stripped
             if txt:
                 out.append(txt)
-    return "\n".join(out), reread
+    return "\n".join(out), reread, spent_px, deadline
 
 
-def _ocr_uncovered_images(page):
+def _ocr_uncovered_images(page, spent_px=0, deadline=None, max_regions=10):
+    """OCR large image regions not already covered by native text. One allowance per page: at most `max_regions`
+    regions, a cumulative pixel budget (shared with any line re-read, via `spent_px`) and a time deadline."""
+    deadline = deadline or time.monotonic() + 60
+    done_rects = []
     try:
         text_rects = [fitz.Rect(b[:4]) for b in page.get_text("blocks") if b[4].strip()]
         out, confs = [], []
@@ -148,11 +152,17 @@ def _ocr_uncovered_images(page):
             covered = sum((r & t).get_area() for t in text_rects)
             if covered > 0.3 * r.get_area():
                 continue  # native text already describes this region
+            if len(out) >= max_regions or time.monotonic() >= deadline:
+                break
+            if any((r & d).get_area() > 0.5 * r.get_area() for d in done_rects):
+                continue  # same area already read
             dpi = max(settings.OCR_DPI, 300)  # embedded images are often downscaled
             while dpi > 72 and render_pixels(r, dpi) > settings.MAX_IMAGE_PIXELS:
                 dpi = dpi // 2
-            if render_pixels(r, dpi) > settings.MAX_IMAGE_PIXELS:
+            if render_pixels(r, dpi) > settings.MAX_IMAGE_PIXELS or spent_px + render_pixels(r, dpi) > settings.MAX_IMAGE_PIXELS:
                 continue
+            spent_px += render_pixels(r, dpi)
+            done_rects.append(r)
             pix = page.get_pixmap(dpi=dpi, clip=r, alpha=False)
             t, c, _ = ocr_image(Image.frombytes("RGB", (pix.width, pix.height), pix.samples))
             if t.strip():
