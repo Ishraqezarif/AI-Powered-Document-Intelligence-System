@@ -1,5 +1,6 @@
 """Per-format unit readers. Each yields dicts describing one unit (page/sheet), one at a time,
 so memory stays bounded. Callers checkpoint every yielded unit."""
+import time
 import unicodedata
 import csv
 import io
@@ -77,6 +78,11 @@ def pdf_page(doc, i: int) -> dict:
         text, n = _reread_damaged_lines(page)
         method = "mixed"
         warnings.append(f"damaged_text_lines_reread_{n}")
+        extra = _ocr_uncovered_images(page)
+        if extra:
+            text = text + "\n" + extra[0]
+            conf = extra[1]
+            warnings.append("ocr_added_image_regions")
     else:
         # Mixed page: OCR only image regions that contain no native text rectangles.
         extra = _ocr_uncovered_images(page)
@@ -96,27 +102,32 @@ def _latin_tokens(t: str) -> list:
     return re.findall(r"[A-Za-z0-9][A-Za-z0-9.,:/\-\u2010]*", t.replace("\u2010", "-"))
 
 
-def _reread_damaged_lines(page, max_lines=80):
+def _reread_damaged_lines(page, max_lines=40, max_seconds=60):
     """Keep the native text, but re-read (OCR, English + Bengali) only the lines that contain unmapped glyphs.
     Native lines without damage keep their exact characters (IDs and amounts are more reliable than OCR)."""
-    out, reread = [], 0
-    for block in page.get_text("dict").get("blocks", []):
+    out, reread, spent_px, stop = [], 0, 0, False
+    deadline = time.monotonic() + max_seconds
+    page_area = page.rect.get_area() or 1
+    for block in page.get_text("dict", flags=fitz.TEXTFLAGS_TEXT).get("blocks", []):
         for line in block.get("lines", []):
             txt = "".join(sp["text"] for sp in line["spans"]).strip()
             if not txt:
                 continue
             if any(_is_broken_char(c) for c in txt):
                 fixed = ""
-                if reread < max_lines:
+                if reread < max_lines and not stop and time.monotonic() < deadline:
                     try:
                         r = fitz.Rect(line["bbox"])
                         r = fitz.Rect(r.x0 - 4, r.y0 - 3, r.x1 + 4, r.y1 + 3) & page.rect
                         dpi = 300
-                        if not r.is_empty and render_pixels(r, dpi) <= settings.MAX_IMAGE_PIXELS:
+                        px = render_pixels(r, dpi)
+                        # a text line is small: skip implausible boxes and stop when the page-wide budget is used up
+                        if not r.is_empty and r.get_area() <= 0.25 * page_area and spent_px + px <= settings.MAX_IMAGE_PIXELS:
+                            spent_px += px
                             pix = page.get_pixmap(dpi=dpi, clip=r, alpha=False)
                             fixed = " ".join(ocr_image(Image.frombytes("RGB", (pix.width, pix.height), pix.samples))[0].split())
-                    except Exception:
-                        fixed = ""
+                    except Exception:  # includes an OCR timeout: do not keep trying on this page
+                        fixed, stop = "", True
                     reread += 1
                 stripped = "".join(c for c in txt if not _is_broken_char(c)).strip()
                 # accept the OCR line only if it keeps every Latin word/number of the native line unchanged
