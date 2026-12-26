@@ -472,9 +472,22 @@ def test_signup_requires_csrf_and_can_be_disabled(db, settings):
     assert APIClient().get("/api/v1/auth/me").json()["signup_enabled"] is False
 
 
-def test_signup_is_rate_limited(db, settings):
-    settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "DEFAULT_THROTTLE_RATES": {**settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"], "signup": "3/hour"}}
-    from core.views import SignupThrottle
-    SignupThrottle.THROTTLE_RATES = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
+def test_signup_cap_counts_only_created_accounts(db, settings):
+    settings.SIGNUP_MAX_PER_SHARED_HOUR = settings.SIGNUP_MAX_PER_HOUR = 3  # test client address is loopback (shared)
+    for _ in range(6):  # rejected requests must not use up the allowance
+        assert _reg(APIClient(), "ab").status_code == 400
     codes = [_reg(APIClient(), f"person{i}").status_code for i in range(5)]
-    assert codes[:3] == [201, 201, 201] and 429 in codes[3:]
+    assert codes[:3] == [201, 201, 201] and codes[3:] == [429, 429]
+
+
+def test_signup_is_closed_by_default(db):
+    from importlib import reload
+    import os
+    import config.settings as cfg
+    old = os.environ.pop("SIGNUP_ENABLED", None)
+    try:
+        assert reload(cfg).SIGNUP_ENABLED is False
+    finally:
+        if old is not None:
+            os.environ["SIGNUP_ENABLED"] = old
+        reload(cfg)

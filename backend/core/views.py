@@ -245,8 +245,8 @@ def login_view(request):
 
 
 class SignupThrottle(SimpleRateThrottle):
-    """Per-address cap on account creation (THROTTLE_SIGNUP, default 10/hour). Behind the bundled proxy visitors share
-    one address, so this is also an overall cap on new accounts."""
+    """Generous per-address cap on raw sign-up requests (THROTTLE_SIGNUP). The strict cap on accounts actually created
+    is applied in register_view, so rejected or invalid requests never use up anyone's allowance."""
     scope = "signup"
 
     def get_cache_key(self, request, view):
@@ -270,6 +270,13 @@ def register_view(request):
     if not settings.SIGNUP_ENABLED:
         raise NotFound("Sign up is turned off on this server.")
     enforce_csrf(request)
+    from django.core.cache import cache
+    ip = SignupThrottle().get_ident(request)
+    created_key = f"signup:created:{ip}"
+    limit = settings.SIGNUP_MAX_PER_SHARED_HOUR if _is_shared_address(ip) else settings.SIGNUP_MAX_PER_HOUR
+    if (cache.get(created_key) or 0) >= limit:
+        from rest_framework.exceptions import Throttled
+        raise Throttled(wait=3600, detail="Too many accounts were created from this network. Try again later.")
     username = str(request.data.get("username") or "").strip()
     password = request.data.get("password")
     errors = {}
@@ -294,6 +301,11 @@ def register_view(request):
             User.objects.create_user(username=username, password=password)
     except IntegrityError:
         raise ValidationError({"username": ["That username is taken."]})
+    if not cache.add(created_key, 1, 3600):  # count only accounts that were really created
+        try:
+            cache.incr(created_key)
+        except ValueError:
+            cache.set(created_key, 1, 3600)
     user = authenticate(request, username=username, password=password)
     login(request, user)
     response = Response({"username": user.username, "csrf": get_token(request)}, status=status.HTTP_201_CREATED)

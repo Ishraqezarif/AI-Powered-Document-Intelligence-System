@@ -23,7 +23,9 @@ MIDDLEWARE = [
 ]
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
-SIGNUP_ENABLED = E("SIGNUP_ENABLED", "1") == "1"
+SIGNUP_ENABLED = E("SIGNUP_ENABLED", "0") == "1"  # closed unless switched on
+SIGNUP_MAX_PER_HOUR = int(E("SIGNUP_MAX_PER_HOUR", "10"))  # accounts CREATED per client address per hour
+SIGNUP_MAX_PER_SHARED_HOUR = int(E("SIGNUP_MAX_PER_SHARED_HOUR", "60"))  # same, for private/loopback addresses (many visitors behind one proxy)
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 10}},
@@ -68,7 +70,7 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "core.errors.handler",
     "NUM_PROXIES": int(E("NUM_PROXIES", "") or "0"),  # 0 = ignore X-Forwarded-For (DRF trusts it fully when None)
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.UserRateThrottle", "rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": E("THROTTLE_ANON", "300/min"), "login": E("THROTTLE_LOGIN", "30/min"), "upload": E("THROTTLE_UPLOAD", "60/min"), "signup": E("THROTTLE_SIGNUP", "10/hour")},
+    "DEFAULT_THROTTLE_RATES": {"user": E("THROTTLE_USER", "600/min"), "anon": E("THROTTLE_ANON", "300/min"), "login": E("THROTTLE_LOGIN", "30/min"), "upload": E("THROTTLE_UPLOAD", "60/min"), "signup": E("THROTTLE_SIGNUP", "60/min")},
 }
 SPECTACULAR_SETTINGS = {"TITLE": "Document Intelligence API", "VERSION": "1.0.0", "SERVE_INCLUDE_SCHEMA": False}
 

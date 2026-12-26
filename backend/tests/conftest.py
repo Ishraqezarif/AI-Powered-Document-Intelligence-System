@@ -16,6 +16,7 @@ def _settings(settings, tmp_path):
     settings.CELERY_TASK_EAGER_PROPAGATES = False
     settings.EMBEDDINGS_ENABLED = False  # embeddings have their own live test; keep unit tests fast
     settings.LLM_MAX_RPM = 0
+    settings.SIGNUP_ENABLED = True  # production default is closed; tests that need it closed set False
     settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
     settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": 0}  # tests that need a trusted proxy set it
     from django.core.cache import cache

@@ -27,6 +27,7 @@ services:
       - {key: LLM_MAX_RPM, value: "10"}
       - {key: WORKER_CONCURRENCY, value: "2"}
       - {key: SEED_DEMO, value: "0"}
+      - {key: SIGNUP_ENABLED, value: "0"}
       # On Render the frontend sees Render's load balancer (a private address) as the peer, so all visitors share the
       # private-address bucket (LOGIN_FAILS_PER_SHARED_IP). Per-username limits still apply. TODO after first deploy:
       # verify which forwarded header Render sets, then add a Render mode to frontend/edge.mjs.
